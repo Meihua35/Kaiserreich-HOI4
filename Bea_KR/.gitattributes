@@ -1,0 +1,5 @@
+*.mod text eol=lf
+*.yml text eol=lf
+*.md  text eol=lf
+*.gfx text eol=lf
+*.gui text eol=lf
