@@ -1,0 +1,16 @@
+characters = {
+    BEA_beatrice_wong = {
+        name = BEA_beatrice_wong
+        gender = female
+        portraits = { civilian = { small = GFX_portrait_unknown_female large = GFX_portrait_unknown_female } }
+        advisor = {
+            slot = political_advisor
+            idea_token = BEA_beatrice_wong_advisor
+            desc = BEA_beatrice_wong_advisor_desc
+            traits = { BEA_constitutional_reformer }
+            cost = 150
+            available = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_cabinet_offer_pending }
+            ai_will_do = { factor = 0 }
+        }
+    }
+}

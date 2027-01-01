@@ -1,6 +1,6 @@
 BEA_gxc_commitments_category = {
 	BEA_gxc_background_contacts = {
-		icon = GFX_decision_generic_political_discourse
+		icon = GFX_decision_generic_agreement
 		allowed = { tag = GXC }
 		visible = { GXC_is_phase_1_trigger = yes has_country_flag = GXC_introminigame_choose_UPC_side_flag has_country_flag = BEA_gxc_story_enabled }
 		available = { 800 = { GXC_introgame_UPC_state_total_control_trigger = no } }
@@ -14,7 +14,7 @@ BEA_gxc_commitments_category = {
 		}
 	}
 	BEA_gxc_execute_employment = {
-		icon = GFX_decision_generic_construction
+		icon = GFX_decision_electrify
 		allowed = { tag = GXC }
 		visible = {
 			has_country_flag = BEA_employment_financed
@@ -39,21 +39,23 @@ BEA_gxc_commitments_category = {
 		complete_effect = { country_event = bea_gxc.41 }
 	}
 	BEA_gxc_tenancy_pilot = {
-		icon = GFX_decision_POL_looming_peasants_strike
+		icon = GFX_decision_generic_agriculture
 		allowed = { tag = GXC }
-		visible = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_associations_recognised NOT = { has_country_flag = BEA_tenancy_pilot_complete } }
-		available = { has_completed_focus = GXC_land_rent_caps has_completed_focus = GXC_negotiate_with_peasants_association has_country_flag = BEA_peng_arrangement_accepted }
+		visible = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_associations_recognised NOT = { has_country_flag = BEA_tenancy_pilot_complete } NOT = { has_country_flag = BEA_tenancy_pilot_pending } }
+		available = { has_completed_focus = GXC_land_rent_caps has_completed_focus = GXC_negotiate_with_peasants_association has_country_flag = BEA_peng_arrangement_accepted num_of_civilian_factories_available_for_projects > 0 }
 		cost = 25
 		days_re_enable = 60
 		fire_only_once = no
 		ai_will_do = { factor = 0 }
-		complete_effect = { country_event = bea_gxc.42 }
+		days_remove = 45
+		modifier = { civilian_factory_use = 1 }
+		remove_effect = { if = { limit = { BEA_gxc_provincial_programme_trigger = yes } country_event = bea_gxc.42 } }
 	}
 	BEA_gxc_labour_guarantees = {
-		icon = GFX_decision_generic_civil_support
+		icon = GFX_decision_government
 		allowed = { tag = GXC }
-		visible = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_pledge_labour NOT = { has_country_flag = BEA_labour_guarantees_enacted } }
-		available = { has_completed_focus = GXC_mobilise_the_guangzhou_syndicates }
+		visible = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_pledge_labour NOT = { has_country_flag = BEA_labour_workplace_enforced } }
+		available = { has_completed_focus = GXC_mobilise_the_guangzhou_syndicates has_country_flag = BEA_coal_protest_resolved has_country_flag = BEA_bargaining_debated }
 		cost = 15
 		days_re_enable = 60
 		fire_only_once = no
@@ -61,7 +63,7 @@ BEA_gxc_commitments_category = {
 		complete_effect = { country_event = bea_gxc.43 }
 	}
 	BEA_gxc_reopen_agrarian_talks = {
-		icon = GFX_decision_generic_political_discourse
+		icon = GFX_decision_generic_agreement
 		allowed = { tag = GXC }
 		visible = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_peng_arrangement_rejected has_country_flag = BEA_associations_recognised }
 		available = { has_completed_focus = GXC_negotiate_with_peasants_association }
@@ -71,4 +73,88 @@ BEA_gxc_commitments_category = {
 		ai_will_do = { factor = 0 }
 		complete_effect = { country_event = bea_gxc.44 }
 	}
+
+    BEA_gxc_migrate_004 = {
+        icon = GFX_decision_generic_agreement
+        allowed = { tag = GXC }
+        visible = { BEA_gxc_provincial_programme_trigger = yes NOT = { has_country_flag = BEA_004_initialised } }
+        cost = 0
+        fire_only_once = yes
+        ai_will_do = { factor = 0 }
+        complete_effect = {
+            BEA_gxc_initialise_004_effect = yes
+            BEA_gxc_recruit_wong_effect = yes
+            BEA_gxc_assess_appointment_effect = yes
+            if = { limit = { has_country_flag = BEA_willing_to_serve } set_country_flag = BEA_cabinet_offer_pending }
+            country_event = { id = bea_gxc.53 days = 12 }
+        }
+    }
+    BEA_gxc_peng_correspondence = {
+        icon = GFX_decision_generic_agreement
+        allowed = { tag = GXC }
+        visible = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_pledge_agrarian has_country_flag = BEA_004_initialised }
+        cost = 5
+        days_re_enable = 90
+        fire_only_once = no
+        ai_will_do = { factor = 0 }
+        complete_effect = { country_event = bea_gxc.52 }
+    }
+    BEA_gxc_lkmt_insurgency = {
+        icon = GFX_decision_generic_agreement
+        allowed = { tag = GXC }
+        visible = { BEA_gxc_provincial_programme_trigger = yes country_exists = CHI CHI = { CHI_is_phase_one_trigger = yes } }
+        cost = 0
+        fire_only_once = yes
+        ai_will_do = { factor = 0 }
+        complete_effect = { country_event = bea_gxc.57 }
+    }
+    BEA_gxc_lkmt_nanjing = {
+        icon = GFX_decision_generic_agreement
+        allowed = { tag = GXC }
+        visible = { BEA_gxc_provincial_programme_trigger = yes country_exists = CHI CHI = { owns_state = 613 controls_state = 613 } }
+        cost = 0
+        fire_only_once = yes
+        ai_will_do = { factor = 0 }
+        complete_effect = { country_event = bea_gxc.58 }
+    }
+    BEA_gxc_debug_status = {
+        icon = GFX_decision_generic_agreement
+        allowed = { tag = GXC }
+        visible = { has_country_flag = BEA_debug_enabled BEA_gxc_provincial_programme_trigger = yes }
+        cost = 0
+        ai_will_do = { factor = 0 }
+        days_re_enable = 1
+        fire_only_once = no
+        complete_effect = { BEA_gxc_initialise_004_effect = yes BEA_gxc_recruit_wong_effect = yes custom_effect_tooltip = BEA_debug_status_tt country_event = bea_gxc.66 }
+    }
+
+    BEA_gxc_hear_gentry = {
+        icon = GFX_decision_generic_agreement
+        allowed = { tag = GXC }
+        visible = { BEA_gxc_provincial_programme_trigger = yes check_variable = { BEA_gentry_obstruction_var > 24 } }
+        cost = 15
+        days_re_enable = 90
+        fire_only_once = no
+        ai_will_do = { factor = 0 }
+        complete_effect = { country_event = bea_gxc.63 }
+    }
+    BEA_gxc_hear_merchants = {
+        icon = GFX_decision_generic_agreement
+        allowed = { tag = GXC }
+        visible = { BEA_gxc_provincial_programme_trigger = yes check_variable = { BEA_merchant_obstruction_var > 19 } }
+        cost = 15
+        days_re_enable = 90
+        fire_only_once = no
+        ai_will_do = { factor = 0 }
+        complete_effect = { country_event = bea_gxc.64 }
+    }
+    BEA_gxc_governor_conference = {
+        icon = GFX_decision_generic_agreement
+        allowed = { tag = GXC }
+        visible = { BEA_gxc_provincial_programme_trigger = yes has_character = BEA_beatrice_wong BEA_beatrice_wong = { is_hired_as_advisor = yes } }
+        cost = 0
+        fire_only_once = yes
+        ai_will_do = { factor = 0 }
+        complete_effect = { country_event = bea_gxc.65 }
+    }
 }

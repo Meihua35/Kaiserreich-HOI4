@@ -5094,6 +5094,10 @@ country_event = { #Road Building Competitions
 	option = {
 		log = "[GetLogInfo]: event GXC.earlygame.221 option GXC.earlygame.221.a"
 		name = GXC.earlygame.221.a #We will improve conditions for those poor workers!
+		if = {
+			limit = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_004_initialised }
+			if = { limit = { has_country_flag = BEA_pledge_employment } add_to_variable = { BEA_labour_trust_var = 5 } clamp_variable = { var = BEA_labour_trust_var min = 0 max = 100 } custom_effect_tooltip = BEA_road_workers_good_tt }
+		}
 		ai_chance = {
 			base = 25
 			modifier = {
@@ -5139,6 +5143,11 @@ country_event = { #Road Building Competitions
 	option = {
 		log = "[GetLogInfo]: event GXC.earlygame.221 option GXC.earlygame.221.b"
 		name = GXC.earlygame.221.b #Those men should be thankful to receive any work at all!
+		if = {
+			limit = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_004_initialised }
+			if = { limit = { has_country_flag = BEA_pledge_employment } add_to_variable = { BEA_labour_trust_var = -10 } clamp_variable = { var = BEA_labour_trust_var min = 0 max = 100 } custom_effect_tooltip = BEA_road_workers_bad_tt }
+			country_event = { id = bea_gxc.67 days = 2 }
+		}
 		ai_chance = {
 			base = 75
 			modifier = {
@@ -5468,6 +5477,15 @@ country_event = { #Unions Mobilise
 	option = {
 		log = "[GetLogInfo]: event GXC.earlygame.241 option GXC.earlygame.241.a"
 		name = GXC.earlygame.241.a #Commander, I don't want these stunted protestors in my sight again!
+		if = {
+			limit = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_004_initialised }
+			custom_effect_tooltip = BEA_stock_repression_tt
+			set_country_flag = BEA_coal_protest_resolved
+			set_country_flag = BEA_coal_protest_repressed
+			add_to_variable = { BEA_labour_trust_var = -15 }
+			clamp_variable = { var = BEA_labour_trust_var min = 0 max = 100 }
+			country_event = { id = bea_gxc.60 days = 2 }
+		}
 		ai_chance = { base = 90 }
 		add_stability = -0.05
 		if = {
@@ -5494,6 +5512,12 @@ country_event = { #Unions Mobilise
 	option = {
 		log = "[GetLogInfo]: event GXC.earlygame.241 option GXC.earlygame.241.b"
 		name = GXC.earlygame.241.b #Leave them be, they'll get tired eventually...
+		if = {
+			limit = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_004_initialised }
+			custom_effect_tooltip = BEA_stock_tolerance_tt
+			set_country_flag = BEA_coal_protest_resolved
+			add_to_variable = { BEA_labour_trust_var = 5 } clamp_variable = { var = BEA_labour_trust_var min = 0 max = 100 }
+		}
 		ai_chance = { base = 10 }
 		if = {
 			limit = {
@@ -5527,6 +5551,12 @@ country_event = { #Merchant Affairs
 	option = {
 		log = "[GetLogInfo]: event GXC.earlygame.242 option GXC.earlygame.242.a"
 		name = GXC.earlygame.242.a #Chen Lianbo may be a greedy merchant, but he's our greedy merchant!
+		if = {
+			limit = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_004_initialised }
+			custom_effect_tooltip = BEA_stock_merchant_tt
+			add_to_variable = { BEA_merchant_obstruction_var = 15 } clamp_variable = { var = BEA_merchant_obstruction_var min = 0 max = 100 }
+			country_event = { id = bea_gxc.61 days = 3 }
+		}
 		ai_chance = {
 			base = 60
 			modifier = {
@@ -5567,6 +5597,12 @@ country_event = { #Merchant Affairs
 	option = {
 		log = "[GetLogInfo]: event GXC.earlygame.242 option GXC.earlygame.242.b"
 		name = GXC.earlygame.242.b #The Merchant Corps must be curtailed immediately!
+		if = {
+			limit = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_004_initialised }
+			custom_effect_tooltip = BEA_stock_merchant_curtail_tt
+			add_to_variable = { BEA_merchant_obstruction_var = -10 }
+			clamp_variable = { var = BEA_merchant_obstruction_var min = 0 max = 100 }
+		}
 		ai_chance = {
 			base = 40
 			modifier = {
@@ -6096,6 +6132,10 @@ country_event = { #Excising the King of Vices
 	option = { #The Governor knows best!
 		log = "[GetLogInfo]: event GXC.earlygame.301 option GXC.earlygame.301.a"
 		name = GXC.earlygame.301.a
+		if = {
+			limit = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_004_initialised }
+			country_event = { id = bea_gxc.68 days = 5 }
+		}
 		add_political_power = 15
 	}
 }
@@ -6183,6 +6223,11 @@ country_event = { #Collective Bargaining
 	option = { #A true hero of the working class and the people of Guangdong!
 		log = "[GetLogInfo]: event GXC.earlygame.305 option GXC.earlygame.305.a"
 		name = GXC.earlygame.305.a
+		if = {
+			limit = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_004_initialised }
+			set_country_flag = BEA_bargaining_debated
+			set_country_flag = BEA_chen_union_doctrine
+		}
 		ai_chance = { base = 50 }
 		GXC_PIP_medium_effect = yes
 		UPC_add_enthusiasm_small_effect = yes
@@ -6190,6 +6235,11 @@ country_event = { #Collective Bargaining
 	option = { #A People’s Revolution whittled away by the velvet glove...
 		log = "[GetLogInfo]: event GXC.earlygame.305 option GXC.earlygame.305.b"
 		name = GXC.earlygame.305.b
+		if = {
+			limit = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_004_initialised }
+			set_country_flag = BEA_bargaining_debated
+			clr_country_flag = BEA_chen_union_doctrine
+		}
 		ai_chance = { base = 50 }
 		GXC_DSP_small_effect = yes
 		add_popularity = { ideology = radical_socialist popularity = 0.03 }
@@ -15268,6 +15318,14 @@ country_event = { #Labour Issues Linger in Liangguang
 	option = {
 		log = "[GetLogInfo]: event GXC.midgame.625 option GXC.midgame.625.a"
 		name = GXC.midgame.625.a #Moderate, apolitical organisations will help educate the workers.
+		if = {
+			limit = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_004_initialised }
+			custom_effect_tooltip = BEA_stock_apolitical_tt
+			clr_country_flag = BEA_independent_union_policy
+			clr_country_flag = BEA_labour_guarantees_enacted
+			set_country_flag = BEA_union_policy_debated
+			if = { limit = { has_country_flag = BEA_pledge_labour } add_to_variable = { BEA_labour_trust_var = -5 } clamp_variable = { var = BEA_labour_trust_var min = 0 max = 100 } }
+		}
 		ai_chance = { base = 33 }
 		add_popularity = { ideology = syndicalist popularity = 0.03 }
 		add_popularity = { ideology = radical_socialist popularity = 0.02 }
@@ -15277,6 +15335,14 @@ country_event = { #Labour Issues Linger in Liangguang
 	option = {
 		log = "[GetLogInfo]: event GXC.midgame.625 option GXC.midgame.625.b"
 		name = GXC.midgame.625.b #But politics and economics are linked, and we must organise for both!
+		if = {
+			limit = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_004_initialised }
+			custom_effect_tooltip = BEA_stock_independent_tt
+			set_country_flag = BEA_independent_union_policy
+			set_country_flag = BEA_union_policy_debated
+			set_country_flag = BEA_labour_guarantees_enacted
+			add_to_variable = { BEA_labour_trust_var = 10 } clamp_variable = { var = BEA_labour_trust_var min = 0 max = 100 }
+		}
 		ai_chance = { base = 33 }
 		add_popularity = { ideology = syndicalist popularity = 0.05 }
 		add_popularity = { ideology = radical_socialist popularity = 0.03 }
@@ -15286,6 +15352,16 @@ country_event = { #Labour Issues Linger in Liangguang
 	option = {
 		log = "[GetLogInfo]: event GXC.midgame.625 option GXC.midgame.625.c"
 		name = GXC.midgame.625.c #Only properly vetted organisations can exist if we are to have class harmony.
+		if = {
+			limit = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_004_initialised }
+			custom_effect_tooltip = BEA_stock_vetted_tt
+			set_country_flag = BEA_union_policy_debated
+			clr_country_flag = BEA_independent_union_policy
+			clr_country_flag = BEA_labour_guarantees_enacted
+			add_to_variable = { BEA_labour_trust_var = -20 }
+			clamp_variable = { var = BEA_labour_trust_var min = 0 max = 100 }
+			country_event = { id = bea_gxc.60 days = 2 }
+		}
 		ai_chance = { base = 33 }
 		GXC_YUE_large_effect = yes
 		GXC_CMC_medium_effect = yes
@@ -15673,6 +15749,14 @@ country_event = { #Chen Jiongming and the Chens of Haifeng
 	option = {
 		log = "[GetLogInfo]: event GXC.midgame.646 option GXC.midgame.646.a"
 		name = GXC.midgame.646.a #A Favourite Son and his Favourite County.
+		if = {
+			limit = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_004_initialised }
+			custom_effect_tooltip = BEA_stock_gentry_tt
+			add_to_variable = { BEA_gentry_obstruction_var = 15 } clamp_variable = { var = BEA_gentry_obstruction_var min = 0 max = 100 }
+			add_to_variable = { BEA_agrarian_trust_var = -10 }
+			clamp_variable = { var = BEA_agrarian_trust_var min = 0 max = 100 }
+			country_event = { id = bea_gxc.62 days = 3 }
+		}
 		ai_chance = { base = 50 }
 		add_political_power = 30
 		add_war_support = 0.03
@@ -15680,6 +15764,12 @@ country_event = { #Chen Jiongming and the Chens of Haifeng
 	option = {
 		log = "[GetLogInfo]: event GXC.midgame.646 option GXC.midgame.646.b"
 		name = GXC.midgame.646.b #But surely they could be nicer to the peasants?
+		if = {
+			limit = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_004_initialised }
+			custom_effect_tooltip = BEA_stock_gentry_curb_tt
+			add_to_variable = { BEA_gentry_obstruction_var = -5 }
+			clamp_variable = { var = BEA_gentry_obstruction_var min = 0 max = 100 }
+		}
 		ai_chance = { base = 50 }
 		add_political_power = -35
 		GXC_PIP_medium_effect = yes

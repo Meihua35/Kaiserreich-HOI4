@@ -19,6 +19,9 @@ country_event = {
 		set_variable = { BEA_credit_commitment_var = 0 }
 		set_variable = { BEA_employment_outlay_var = 0 }
 		set_variable = { BEA_tenancy_implementation_var = 0 }
+		set_variable = { BEA_peng_confidence_var = 0 }
+		set_variable = { BEA_gentry_obstruction_var = 0 }
+		set_variable = { BEA_merchant_obstruction_var = 0 }
 	}
 	option = { name = bea_gxc.1.b ai_chance = { base = 100 } }
 }
@@ -47,14 +50,17 @@ country_event = {
 	immediate = { hidden_effect = { BEA_gxc_assess_appointment_effect = yes } }
 	option = {
 		name = bea_gxc.20.a
+		BEA_gxc_initialise_004_effect = yes
+		BEA_gxc_recruit_wong_effect = yes
 		if = {
 			limit = { has_country_flag = BEA_willing_to_serve }
 			set_country_flag = BEA_cabinet_offer_pending
-			add_to_variable = { BEA_influence_var = 5 }
+			add_to_variable = { BEA_influence_var = 5 } clamp_variable = { var = BEA_influence_var min = 0 max = 100 }
 			custom_effect_tooltip = BEA_cabinet_pending_tt
 		}
 		else = { custom_effect_tooltip = BEA_outside_tt }
 		country_event = { id = bea_gxc.40 days = 5 }
+		country_event = { id = bea_gxc.53 days = 12 }
 	}
 }
 
@@ -70,9 +76,9 @@ country_event = {
 	option = {
 		name = bea_gxc.2.a
 		set_country_flag = BEA_pledge_agrarian
-		add_to_variable = { BEA_agrarian_trust_var = 10 }
-		add_to_variable = { BEA_agrarian_organisation_var = 5 }
-		add_to_variable = { BEA_influence_var = 5 }
+		add_to_variable = { BEA_agrarian_trust_var = 10 } clamp_variable = { var = BEA_agrarian_trust_var min = 0 max = 100 }
+		add_to_variable = { BEA_agrarian_organisation_var = 5 } clamp_variable = { var = BEA_agrarian_organisation_var min = 0 max = 100 }
+		add_to_variable = { BEA_influence_var = 5 } clamp_variable = { var = BEA_influence_var min = 0 max = 100 }
 		add_stability = 0.02
 		custom_effect_tooltip = BEA_agrarian_debt_tt
 		custom_effect_tooltip = BEA_agrarian_goodwill_tt
@@ -96,7 +102,7 @@ country_event = {
 	option = {
 		name = bea_gxc.3.a
 		set_country_flag = BEA_truce_agreed
-		add_to_variable = { BEA_influence_var = 5 }
+		add_to_variable = { BEA_influence_var = 5 } clamp_variable = { var = BEA_influence_var min = 0 max = 100 }
 		800 = {
 			set_state_flag = { flag = BEA_shaoguan_ceasefire days = 120 value = 1 }
 			BEA_gxc_transfer_kmt_to_upc_effect = yes
@@ -205,13 +211,13 @@ country_event = {
 		add_to_variable = { BEA_employment_outlay_var = 15 }
 		set_country_flag = BEA_merchant_employment_pact
 		set_country_flag = BEA_employment_financed
-		add_to_variable = { BEA_influence_var = 5 }
+		add_to_variable = { BEA_influence_var = 5 } clamp_variable = { var = BEA_influence_var min = 0 max = 100 }
 		custom_effect_tooltip = BEA_employment_financed_tt
 	}
 	option = {
 		name = bea_gxc.32.b
 		set_country_flag = BEA_employment_financed
-		add_to_variable = { BEA_influence_var = 5 }
+		add_to_variable = { BEA_influence_var = 5 } clamp_variable = { var = BEA_influence_var min = 0 max = 100 }
 		custom_effect_tooltip = BEA_employment_financed_tt
 	}
 }
@@ -226,7 +232,7 @@ country_event = {
 	option = {
 		name = bea_gxc.34.a
 		set_country_flag = BEA_employment_recovery_observed
-		add_to_variable = { BEA_influence_var = 10 }
+		add_to_variable = { BEA_influence_var = 10 } clamp_variable = { var = BEA_influence_var min = 0 max = 100 }
 		add_stability = 0.02
 		if = {
 			limit = { GXC_is_phase_1_trigger = yes NOT = { has_country_flag = GXC_introminigame_UPC_eliminated_flag } }
@@ -264,9 +270,12 @@ country_event = {
 	option = {
 		name = bea_gxc.41.a
 		set_country_flag = BEA_associations_recognised
-		add_to_variable = { BEA_agrarian_trust_var = 15 }
-		add_to_variable = { BEA_agrarian_organisation_var = 10 }
-		add_to_variable = { BEA_influence_var = 5 }
+		add_to_variable = { BEA_gentry_obstruction_var = 20 } clamp_variable = { var = BEA_gentry_obstruction_var min = 0 max = 100 }
+		add_to_variable = { BEA_merchant_obstruction_var = 5 } clamp_variable = { var = BEA_merchant_obstruction_var min = 0 max = 100 }
+		country_event = { id = bea_gxc.50 days = 7 }
+		add_to_variable = { BEA_agrarian_trust_var = 15 } clamp_variable = { var = BEA_agrarian_trust_var min = 0 max = 100 }
+		add_to_variable = { BEA_agrarian_organisation_var = 10 } clamp_variable = { var = BEA_agrarian_organisation_var min = 0 max = 100 }
+		add_to_variable = { BEA_influence_var = 5 } clamp_variable = { var = BEA_influence_var min = 0 max = 100 }
 		add_stability = -0.02
 		GXC_DSP_small_effect = yes
 		UPC_add_enthusiasm_small_effect = yes
@@ -289,19 +298,25 @@ country_event = {
 	trigger = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_associations_recognised NOT = { has_country_flag = BEA_tenancy_pilot_complete } }
 	option = {
 		name = bea_gxc.42.a
-		set_country_flag = BEA_tenancy_pilot_complete
-		add_to_variable = { BEA_tenancy_implementation_var = 20 }
-		add_to_variable = { BEA_agrarian_trust_var = 10 }
-		add_to_variable = { BEA_influence_var = 5 }
-		add_stability = -0.02
+		set_country_flag = BEA_tenancy_pilot_pending
 		if = {
-			limit = { has_completed_focus = GXC_rural_educational_effort }
-			add_to_variable = { BEA_tenancy_implementation_var = 10 }
-			add_to_variable = { BEA_agrarian_organisation_var = 5 }
-			custom_effect_tooltip = BEA_education_pilot_tt
+			limit = { NOT = { has_country_flag = BEA_pilot_institutions_created } }
+			set_country_flag = BEA_pilot_institutions_created
+			add_to_variable = { BEA_tenancy_implementation_var = 5 } clamp_variable = { var = BEA_tenancy_implementation_var min = 0 max = 100 }
+			add_to_variable = { BEA_agrarian_trust_var = 5 } clamp_variable = { var = BEA_agrarian_trust_var min = 0 max = 100 }
+			add_to_variable = { BEA_influence_var = 5 } clamp_variable = { var = BEA_influence_var min = 0 max = 100 }
+			add_stability = -0.02
+			if = {
+				limit = { has_completed_focus = GXC_rural_educational_effort }
+				add_to_variable = { BEA_tenancy_implementation_var = 5 } clamp_variable = { var = BEA_tenancy_implementation_var min = 0 max = 100 }
+				add_to_variable = { BEA_agrarian_organisation_var = 5 } clamp_variable = { var = BEA_agrarian_organisation_var min = 0 max = 100 }
+				custom_effect_tooltip = BEA_education_pilot_tt
+			}
+			UPC_add_enthusiasm_small_effect = yes
+			custom_effect_tooltip = BEA_tenancy_pilot_tt
 		}
-		UPC_add_enthusiasm_small_effect = yes
-		custom_effect_tooltip = BEA_tenancy_pilot_tt
+		add_to_variable = { BEA_gentry_obstruction_var = 15 } clamp_variable = { var = BEA_gentry_obstruction_var min = 0 max = 100 }
+		country_event = { id = bea_gxc.51 days = 14 }
 	}
 	option = {
 		name = bea_gxc.42.b
@@ -317,16 +332,22 @@ country_event = {
 	desc = bea_gxc.43.d
 	picture = GFX_report_event_GXC_guangzhou_government_building
 	is_triggered_only = yes
-	trigger = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_pledge_labour NOT = { has_country_flag = BEA_labour_guarantees_enacted } }
+	trigger = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_pledge_labour NOT = { has_country_flag = BEA_labour_workplace_enforced } }
 	option = {
 		name = bea_gxc.43.a
-		set_country_flag = BEA_labour_guarantees_enacted
-		add_to_variable = { BEA_labour_trust_var = 15 }
-		add_to_variable = { BEA_influence_var = 5 }
+		if = {
+			limit = { check_variable = { BEA_merchant_obstruction_var > 19 } }
+			add_political_power = -15
+			custom_effect_tooltip = BEA_merchant_cost_tt
+		}
+		set_country_flag = BEA_labour_workplace_enforced
+		add_to_variable = { BEA_labour_trust_var = 10 } clamp_variable = { var = BEA_labour_trust_var min = 0 max = 100 }
+		add_to_variable = { BEA_influence_var = 5 } clamp_variable = { var = BEA_influence_var min = 0 max = 100 }
 		add_stability = -0.02
 		GXC_DSP_small_effect = yes
 		UPC_add_enthusiasm_small_effect = yes
 		custom_effect_tooltip = BEA_labour_enacted_tt
+		add_to_variable = { BEA_merchant_obstruction_var = 10 } clamp_variable = { var = BEA_merchant_obstruction_var min = 0 max = 100 }
 	}
 	option = {
 		name = bea_gxc.43.b
@@ -347,10 +368,342 @@ country_event = {
 		name = bea_gxc.44.a
 		clr_country_flag = BEA_peng_arrangement_rejected
 		set_country_flag = BEA_peng_arrangement_accepted
-		add_to_variable = { BEA_agrarian_trust_var = 10 }
+		add_to_variable = { BEA_agrarian_trust_var = 10 } clamp_variable = { var = BEA_agrarian_trust_var min = 0 max = 100 }
 		GXC_DSP_small_effect = yes
 		add_stability = -0.01
 		custom_effect_tooltip = BEA_reopened_tt
 	}
 	option = { name = bea_gxc.44.b }
+}
+
+country_event = {
+    id = bea_gxc.50
+    title = bea_gxc.50.t
+    desc = bea_gxc.50.d
+    picture = GFX_report_event_GXC_guangzhou_government_building
+    is_triggered_only = yes
+    fire_only_once = yes
+    trigger = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_associations_recognised }
+    option = {
+        name = bea_gxc.50.a
+        add_political_power = -15
+        add_to_variable = { BEA_gentry_obstruction_var = -10 }
+        clamp_variable = { var = BEA_gentry_obstruction_var min = 0 max = 100 }
+        GXC_PIP_small_effect = yes
+    }
+    option = {
+        name = bea_gxc.50.b
+        add_stability = -0.02
+        GXC_DSP_small_effect = yes
+        add_to_variable = { BEA_influence_var = 5 } clamp_variable = { var = BEA_influence_var min = 0 max = 100 }
+        add_to_variable = { BEA_gentry_obstruction_var = 10 } clamp_variable = { var = BEA_gentry_obstruction_var min = 0 max = 100 }
+    }
+    option = {
+        name = bea_gxc.50.c
+        add_to_variable = { BEA_agrarian_trust_var = -10 }
+        clamp_variable = { var = BEA_agrarian_trust_var min = 0 max = 100 }
+        add_to_variable = { BEA_gentry_obstruction_var = -10 }
+        clamp_variable = { var = BEA_gentry_obstruction_var min = 0 max = 100 }
+        UPC_sub_enthusiasm_small_effect = yes
+    }
+}
+
+
+country_event = {
+    id = bea_gxc.51
+    title = bea_gxc.51.t
+    desc = bea_gxc.51.d
+    picture = GFX_report_event_GXC_peng_pai_writing
+    is_triggered_only = yes
+    trigger = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_tenancy_pilot_pending }
+    option = {
+        name = bea_gxc.51.a
+        if = {
+            limit = { check_variable = { BEA_gentry_obstruction_var > 34 } }
+            add_political_power = -20
+            add_stability = -0.02
+            custom_effect_tooltip = BEA_heavy_obstruction_tt
+        }
+        clr_country_flag = BEA_tenancy_pilot_pending
+        set_country_flag = BEA_tenancy_pilot_complete
+        add_political_power = -20
+        add_to_variable = { BEA_tenancy_implementation_var = 15 } clamp_variable = { var = BEA_tenancy_implementation_var min = 0 max = 100 }
+        add_to_variable = { BEA_agrarian_trust_var = 10 } clamp_variable = { var = BEA_agrarian_trust_var min = 0 max = 100 }
+        add_to_variable = { BEA_peng_confidence_var = 5 } clamp_variable = { var = BEA_peng_confidence_var min = 0 max = 100 }
+        add_to_variable = { BEA_gentry_obstruction_var = 10 } clamp_variable = { var = BEA_gentry_obstruction_var min = 0 max = 100 }
+        GXC_YUE_small_effect = yes
+        UPC_add_enthusiasm_small_effect = yes
+        add_stability = -0.02
+    }
+    option = {
+        name = bea_gxc.51.b
+        trigger = { check_variable = { BEA_gentry_obstruction_var < 35 } }
+        clr_country_flag = BEA_tenancy_pilot_pending
+        set_country_flag = BEA_tenancy_pilot_complete
+        add_to_variable = { BEA_tenancy_implementation_var = 10 } clamp_variable = { var = BEA_tenancy_implementation_var min = 0 max = 100 }
+        add_to_variable = { BEA_gentry_obstruction_var = -10 }
+        clamp_variable = { var = BEA_gentry_obstruction_var min = 0 max = 100 }
+        add_to_variable = { BEA_agrarian_trust_var = 5 } clamp_variable = { var = BEA_agrarian_trust_var min = 0 max = 100 }
+    }
+    option = {
+        name = bea_gxc.51.c
+        if = {
+            limit = { country_exists = CHI CHI = { is_neighbor_of = ROOT } }
+            add_to_variable = { BEA_agrarian_trust_var = -10 }
+            clamp_variable = { var = BEA_agrarian_trust_var min = 0 max = 100 }
+            add_popularity = { ideology = radical_socialist popularity = 0.02 }
+            custom_effect_tooltip = BEA_lkmt_alternative_tt
+        }
+        clr_country_flag = BEA_tenancy_pilot_pending
+        add_to_variable = { BEA_agrarian_trust_var = -15 }
+        clamp_variable = { var = BEA_agrarian_trust_var min = 0 max = 100 }
+        add_to_variable = { BEA_peng_confidence_var = -10 }
+        clamp_variable = { var = BEA_peng_confidence_var min = 0 max = 100 }
+        UPC_sub_enthusiasm_medium_effect = yes
+        GXC_YUE_medium_effect = yes
+    }
+}
+
+
+country_event = {
+    id = bea_gxc.52
+    title = bea_gxc.52.t
+    desc = bea_gxc.52.d
+    picture = GFX_report_event_GXC_peng_pai_writing
+    is_triggered_only = yes
+    trigger = { BEA_gxc_provincial_programme_trigger = yes }
+    option = {
+        name = bea_gxc.52.a
+        if = { limit = { has_country_flag = BEA_tenancy_pilot_complete } add_to_variable = { BEA_peng_confidence_var = 10 } clamp_variable = { var = BEA_peng_confidence_var min = 0 max = 100 } }
+        else = { add_to_variable = { BEA_peng_confidence_var = -5 } clamp_variable = { var = BEA_peng_confidence_var min = 0 max = 100 } }
+    }
+    option = {
+        name = bea_gxc.52.b
+        add_to_variable = { BEA_peng_confidence_var = 5 } clamp_variable = { var = BEA_peng_confidence_var min = 0 max = 100 }
+        add_to_variable = { BEA_agrarian_organisation_var = 5 } clamp_variable = { var = BEA_agrarian_organisation_var min = 0 max = 100 }
+    }
+}
+
+
+country_event = {
+    id = bea_gxc.53
+    title = bea_gxc.53.t
+    desc = bea_gxc.53.d
+    picture = GFX_report_event_GXC_guangzhou_government_building
+    is_triggered_only = yes
+    fire_only_once = yes
+    trigger = { BEA_gxc_provincial_programme_trigger = yes }
+    option = {
+        name = bea_gxc.53.a
+        country_event = { id = bea_gxc.54 days = 20 }
+    }
+}
+
+
+country_event = {
+    id = bea_gxc.54
+    title = bea_gxc.54.t
+    desc = bea_gxc.54.d
+    picture = GFX_report_event_GXC_guangzhou_government_building
+    is_triggered_only = yes
+    fire_only_once = yes
+    trigger = { BEA_gxc_provincial_programme_trigger = yes }
+    option = {
+        name = bea_gxc.54.a
+        country_event = { id = bea_gxc.55 days = 25 }
+    }
+}
+
+
+country_event = {
+    id = bea_gxc.55
+    title = bea_gxc.55.t
+    desc = bea_gxc.55.d
+    picture = GFX_report_event_GXC_guangzhou_government_building
+    is_triggered_only = yes
+    fire_only_once = yes
+    trigger = { BEA_gxc_provincial_programme_trigger = yes }
+    option = {
+        name = bea_gxc.55.a
+        country_event = { id = bea_gxc.56 days = 30 }
+    }
+}
+
+
+country_event = {
+    id = bea_gxc.56
+    title = bea_gxc.56.t
+    desc = bea_gxc.56.d
+    picture = GFX_report_event_GXC_guangzhou_government_building
+    is_triggered_only = yes
+    fire_only_once = yes
+    trigger = { BEA_gxc_provincial_programme_trigger = yes }
+    option = {
+        name = bea_gxc.56.a
+    }
+}
+
+
+country_event = {
+    id = bea_gxc.57
+    title = bea_gxc.57.t
+    desc = bea_gxc.57.d
+    picture = GFX_report_event_GXC_guangzhou_government_building
+    is_triggered_only = yes
+    fire_only_once = yes
+    trigger = { BEA_gxc_provincial_programme_trigger = yes country_exists = CHI CHI = { CHI_is_phase_one_trigger = yes } }
+    option = {
+        name = bea_gxc.57.a
+        add_to_variable = { BEA_peng_confidence_var = 5 } clamp_variable = { var = BEA_peng_confidence_var min = 0 max = 100 }
+    }
+}
+
+
+country_event = {
+    id = bea_gxc.58
+    title = bea_gxc.58.t
+    desc = bea_gxc.58.d
+    picture = GFX_report_event_GXC_guangzhou_government_building
+    is_triggered_only = yes
+    fire_only_once = yes
+    trigger = { BEA_gxc_provincial_programme_trigger = yes country_exists = CHI CHI = { owns_state = 613 controls_state = 613 } }
+    option = {
+        name = bea_gxc.58.a
+        add_to_variable = { BEA_peng_confidence_var = 5 } clamp_variable = { var = BEA_peng_confidence_var min = 0 max = 100 }
+    }
+    option = {
+        name = bea_gxc.58.b
+    }
+}
+
+
+country_event = {
+    id = bea_gxc.60
+    title = bea_gxc.60.t
+    desc = bea_gxc.60.d
+    picture = GFX_report_event_GXC_guangzhou_government_building
+    is_triggered_only = yes
+    trigger = { BEA_gxc_provincial_programme_trigger = yes }
+    option = {
+        name = bea_gxc.60.a
+        add_to_variable = { BEA_influence_var = 2 } clamp_variable = { var = BEA_influence_var min = 0 max = 100 }
+    }
+}
+
+
+country_event = {
+    id = bea_gxc.61
+    title = bea_gxc.61.t
+    desc = bea_gxc.61.d
+    picture = GFX_report_event_GXC_guangzhou_government_building
+    is_triggered_only = yes
+    trigger = { BEA_gxc_provincial_programme_trigger = yes }
+    option = {
+        name = bea_gxc.61.a
+    }
+}
+
+
+country_event = {
+    id = bea_gxc.62
+    title = bea_gxc.62.t
+    desc = bea_gxc.62.d
+    picture = GFX_report_event_GXC_chen_jiongming
+    is_triggered_only = yes
+    trigger = { BEA_gxc_provincial_programme_trigger = yes }
+    option = {
+        name = bea_gxc.62.a
+    }
+}
+
+country_event = {
+    id = bea_gxc.63
+    title = bea_gxc.63.t
+    desc = bea_gxc.63.d
+    picture = GFX_report_event_GXC_chen_jiongming
+    is_triggered_only = yes
+    trigger = { BEA_gxc_provincial_programme_trigger = yes }
+    option = {
+        name = bea_gxc.63.a
+        add_to_variable = { BEA_gentry_obstruction_var = -15 }
+        clamp_variable = { var = BEA_gentry_obstruction_var min = 0 max = 100 }
+        add_political_power = -10
+        custom_effect_tooltip = BEA_gentry_hearing_tt
+    }
+    option = {
+        name = bea_gxc.63.b
+        add_to_variable = { BEA_gentry_obstruction_var = -25 }
+        clamp_variable = { var = BEA_gentry_obstruction_var min = 0 max = 100 }
+        add_to_variable = { BEA_agrarian_trust_var = -15 }
+        clamp_variable = { var = BEA_agrarian_trust_var min = 0 max = 100 }
+        UPC_sub_enthusiasm_small_effect = yes
+        custom_effect_tooltip = BEA_gentry_concessions_tt
+    }
+}
+country_event = {
+    id = bea_gxc.64
+    title = bea_gxc.64.t
+    desc = bea_gxc.64.d
+    picture = GFX_report_event_GXC_guangzhou_government_building
+    is_triggered_only = yes
+    trigger = { BEA_gxc_provincial_programme_trigger = yes }
+    option = {
+        name = bea_gxc.64.a
+        add_to_variable = { BEA_merchant_obstruction_var = -15 }
+        clamp_variable = { var = BEA_merchant_obstruction_var min = 0 max = 100 }
+        add_political_power = -10
+        custom_effect_tooltip = BEA_merchant_hearing_tt
+    }
+    option = {
+        name = bea_gxc.64.b
+        add_to_variable = { BEA_merchant_obstruction_var = -25 }
+        clamp_variable = { var = BEA_merchant_obstruction_var min = 0 max = 100 }
+        add_to_variable = { BEA_labour_trust_var = -15 }
+        clamp_variable = { var = BEA_labour_trust_var min = 0 max = 100 }
+        UPC_sub_enthusiasm_small_effect = yes
+        custom_effect_tooltip = BEA_merchant_concessions_tt
+    }
+}
+country_event = {
+    id = bea_gxc.65
+    title = bea_gxc.65.t
+    desc = bea_gxc.65.d
+    picture = GFX_report_event_GXC_chen_jiongming
+    is_triggered_only = yes
+    fire_only_once = yes
+    trigger = { BEA_gxc_provincial_programme_trigger = yes has_character = BEA_beatrice_wong BEA_beatrice_wong = { is_hired_as_advisor = yes } }
+    option = {
+        name = bea_gxc.65.a
+        add_to_variable = { BEA_influence_var = 5 } clamp_variable = { var = BEA_influence_var min = 0 max = 100 }
+        custom_effect_tooltip = BEA_office_tt
+    }
+    option = { name = bea_gxc.65.b }
+}
+
+country_event = {
+    id = bea_gxc.66
+    title = bea_gxc.66.t
+    desc = bea_gxc.66.d
+    picture = GFX_report_event_GXC_guangzhou_government_building
+    is_triggered_only = yes
+    trigger = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_debug_enabled }
+    option = { name = bea_gxc.66.a }
+}
+country_event = {
+    id = bea_gxc.67
+    title = bea_gxc.67.t
+    desc = bea_gxc.67.d
+    picture = GFX_report_event_GXC_guangxi_troops_3
+    is_triggered_only = yes
+    trigger = { BEA_gxc_provincial_programme_trigger = yes }
+    option = { name = bea_gxc.67.a }
+}
+country_event = {
+    id = bea_gxc.68
+    title = bea_gxc.68.t
+    desc = bea_gxc.68.d
+    picture = GFX_report_event_QIE_cardgame
+    is_triggered_only = yes
+    trigger = { BEA_gxc_provincial_programme_trigger = yes }
+    option = { name = bea_gxc.68.a }
 }

@@ -58,3 +58,23 @@ BEA_gxc_execute_employment_effect = {
 	}
 	custom_effect_tooltip = BEA_employment_execution_tt
 }
+
+# Additive migration: never reset existing opening variables or rerun opening bonuses.
+BEA_gxc_initialise_004_effect = {
+    if = {
+        limit = { NOT = { has_country_flag = BEA_004_initialised } }
+        set_country_flag = BEA_004_initialised
+        set_variable = { BEA_gentry_obstruction_var = 0 }
+        set_variable = { BEA_merchant_obstruction_var = 0 }
+        set_variable = { BEA_peng_confidence_var = 40 }
+        if = { limit = { has_country_flag = BEA_pledge_agrarian } add_to_variable = { BEA_peng_confidence_var = 10 } }
+        if = { limit = { has_country_flag = BEA_truce_agreed } add_to_variable = { BEA_peng_confidence_var = 5 } }
+        if = { limit = { has_country_flag = BEA_associations_recognised } add_to_variable = { BEA_gentry_obstruction_var = 15 } }
+        if = { limit = { has_country_flag = BEA_labour_guarantees_enacted } set_country_flag = BEA_labour_workplace_enforced
+            # Preserve previous pilot but require later stock debate for independent political rights.
+        }
+    }
+}
+BEA_gxc_recruit_wong_effect = {
+    if = { limit = { NOT = { has_character = BEA_beatrice_wong } } BEA_beatrice_wong = { set_nationality = ROOT } }
+}
