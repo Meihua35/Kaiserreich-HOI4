@@ -12,6 +12,9 @@ country_event = {
 		name = bea_gxc.1.a
 		ai_chance = { base = 0 }
 		set_country_flag = BEA_gxc_story_enabled
+		set_variable = { BEA_agrarian_trust_var = 0 }
+		set_variable = { BEA_agrarian_organisation_var = 0 }
+		set_variable = { BEA_labour_trust_var = 0 }
 	}
 	option = { name = bea_gxc.1.b ai_chance = { base = 100 } }
 }
@@ -46,5 +49,178 @@ country_event = {
 			custom_effect_tooltip = BEA_cabinet_pending_tt
 		}
 		else = { custom_effect_tooltip = BEA_outside_tt }
+	}
+}
+
+# Eastern Guangdong: undertaking is made before the outcome is known.
+country_event = {
+	id = bea_gxc.2
+	title = bea_gxc.2.t
+	desc = bea_gxc.2.d
+	picture = GFX_report_event_GXC_peng_pai_writing
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { GXC_is_phase_1_trigger = yes has_country_flag = BEA_gxc_story_enabled }
+	option = {
+		name = bea_gxc.2.a
+		set_country_flag = BEA_pledge_agrarian
+		add_to_variable = { BEA_agrarian_trust_var = 10 }
+		add_to_variable = { BEA_agrarian_organisation_var = 5 }
+		add_stability = 0.02
+		custom_effect_tooltip = BEA_agrarian_debt_tt
+		custom_effect_tooltip = BEA_agrarian_goodwill_tt
+		hidden_effect = {
+			random_list = {
+				70 = { country_event = { id = bea_gxc.3 days = 3 } }
+				30 = { country_event = { id = bea_gxc.4 days = 3 } }
+			}
+		}
+	}
+	option = { name = bea_gxc.2.b }
+}
+country_event = {
+	id = bea_gxc.3
+	title = bea_gxc.3.t
+	desc = bea_gxc.3.d
+	picture = GFX_report_event_GXC_peng_pai_writing
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { GXC_is_phase_1_trigger = yes has_country_flag = BEA_pledge_agrarian }
+	option = {
+		name = bea_gxc.3.a
+		set_country_flag = BEA_truce_agreed
+		800 = {
+			set_state_flag = { flag = BEA_shaoguan_ceasefire days = 120 value = 1 }
+			BEA_gxc_transfer_kmt_to_upc_effect = yes
+		}
+		custom_effect_tooltip = BEA_ceasefire_tt
+		log = "[GetLogRoot]: BEA Shaoguan truce agreed"
+	}
+}
+country_event = {
+	id = bea_gxc.4
+	title = bea_gxc.4.t
+	desc = bea_gxc.4.d
+	picture = GFX_report_event_GXC_peng_pai_writing
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { GXC_is_phase_1_trigger = yes has_country_flag = BEA_pledge_agrarian }
+	option = {
+		name = bea_gxc.4.a
+		set_country_flag = BEA_truce_failed
+		custom_effect_tooltip = BEA_agrarian_goodwill_retained_tt
+	}
+}
+# A visible event, rather than a silent decision; stock effect refreshes the map and checks victory.
+country_event = {
+	id = bea_gxc.6
+	title = bea_gxc.6.t
+	desc = bea_gxc.6.d
+	picture = GFX_report_event_GXC_guangdong_troops
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { GXC_is_phase_1_trigger = yes has_country_flag = GXC_introminigame_choose_UPC_side_flag }
+	option = {
+		name = bea_gxc.6.a
+		if = {
+			limit = { 800 = { GXC_introgame_UPC_state_total_control_trigger = no } }
+			800 = { GXC_introgame_UPC_add_state_strength_effect = yes }
+			log = "[GetLogRoot]: BEA Shaoguan background contact applied"
+		}
+		else = {
+			add_political_power = 25
+			custom_effect_tooltip = BEA_contact_refund_tt
+		}
+	}
+}
+country_event = {
+	id = bea_gxc.30
+	title = bea_gxc.30.t
+	desc = bea_gxc.30.d
+	picture = GFX_report_event_GXC_guangzhou_government_building
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { tag = GXC has_country_flag = BEA_pledge_employment OR = { GXC_is_phase_1_trigger = yes china_is_aligned_with_federalists = yes } }
+	option = {
+		name = bea_gxc.30.a
+		trigger = { NOT = { command_power < 10 } }
+		add_command_power = -10
+		add_political_power = -15
+		set_country_flag = BEA_army_public_works
+		country_event = { id = bea_gxc.31 days = 2 }
+	}
+	option = {
+		name = bea_gxc.30.b
+		add_political_power = -30
+		set_country_flag = BEA_municipal_public_works
+		country_event = { id = bea_gxc.31 days = 2 }
+	}
+}
+country_event = {
+	id = bea_gxc.31
+	title = bea_gxc.31.t
+	desc = bea_gxc.31.d
+	picture = GFX_report_event_GXC_guangzhou_government_building
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { tag = GXC has_country_flag = BEA_pledge_employment OR = { GXC_is_phase_1_trigger = yes china_is_aligned_with_federalists = yes } }
+	option = {
+		name = bea_gxc.31.a
+		add_political_power = -90
+		set_country_flag = BEA_loan_full
+		country_event = { id = bea_gxc.32 days = 2 }
+	}
+	option = {
+		name = bea_gxc.31.b
+		add_political_power = -45
+		set_country_flag = BEA_loan_limited
+		country_event = { id = bea_gxc.32 days = 2 }
+	}
+}
+country_event = {
+	id = bea_gxc.32
+	title = bea_gxc.32.t
+	desc = bea_gxc.32.d
+	picture = GFX_report_event_GXC_guangzhou_government_building
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { tag = GXC has_country_flag = BEA_pledge_employment OR = { GXC_is_phase_1_trigger = yes china_is_aligned_with_federalists = yes } }
+	option = {
+		name = bea_gxc.32.a
+		add_political_power = -15
+		set_country_flag = BEA_merchant_employment_pact
+		set_country_flag = BEA_employment_financed
+		custom_effect_tooltip = BEA_employment_financed_tt
+	}
+	option = {
+		name = bea_gxc.32.b
+		set_country_flag = BEA_employment_financed
+		custom_effect_tooltip = BEA_employment_financed_tt
+	}
+}
+country_event = {
+	id = bea_gxc.34
+	title = bea_gxc.34.t
+	desc = bea_gxc.34.d
+	picture = GFX_report_event_GXC_guangzhou_government_building
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { has_country_flag = BEA_employment_implemented }
+	option = {
+		name = bea_gxc.34.a
+		set_country_flag = BEA_employment_recovery_observed
+		add_stability = 0.02
+		if = {
+			limit = { GXC_is_phase_1_trigger = yes NOT = { has_country_flag = GXC_introminigame_UPC_eliminated_flag } }
+			592 = { GXC_introgame_UPC_add_state_strength_effect = yes }
+		}
+		else_if = {
+			limit = { china_is_aligned_with_federalists = yes }
+			GXC_DSP_medium_effect = yes
+			if = {
+				limit = { has_country_flag = BEA_merchant_employment_pact }
+				GXC_CMC_small_effect = yes
+			}
+		}
 	}
 }

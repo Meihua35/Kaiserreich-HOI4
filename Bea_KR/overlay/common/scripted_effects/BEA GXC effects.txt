@@ -30,3 +30,31 @@ BEA_gxc_assess_appointment_effect = {
 		set_country_flag = BEA_willing_to_serve
 	}
 }
+
+# Country scope. Use the real KR recovery missions. Days are provisional tuning values.
+BEA_gxc_execute_employment_effect = {
+	set_country_flag = BEA_employment_implemented
+	if = {
+		limit = { has_active_mission = GXC_industrial_stabilisation_mission_timer }
+		if = {
+			limit = { has_country_flag = BEA_loan_full }
+			add_days_mission_timeout = { mission = GXC_industrial_stabilisation_mission_timer days = -180 }
+		}
+		else = {
+			add_days_mission_timeout = { mission = GXC_industrial_stabilisation_mission_timer days = -90 }
+		}
+	}
+	if = {
+		limit = { has_active_mission = GXC_industrial_stabilisation_mission_timer has_country_flag = BEA_merchant_employment_pact }
+		add_days_mission_timeout = { mission = GXC_industrial_stabilisation_mission_timer days = -45 }
+	}
+	if = {
+		limit = { has_active_mission = GXC_industrial_stabilisation_mission_timer }
+		add_days_mission_timeout = { mission = GXC_industrial_stabilisation_mission_timer days = -60 }
+	}
+	if = {
+		limit = { has_active_mission = GXC_agricultural_stabilisation_mission_timer }
+		add_days_mission_timeout = { mission = GXC_agricultural_stabilisation_mission_timer days = -60 }
+	}
+	custom_effect_tooltip = BEA_employment_execution_tt
+}

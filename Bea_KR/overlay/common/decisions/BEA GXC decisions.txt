@@ -7,7 +7,25 @@ BEA_gxc_commitments_category = {
 		cost = 25
 		fire_only_once = yes
 		ai_will_do = { factor = 0 }
-		complete_effect = { 800 = { GXC_introgame_UPC_add_state_strength_effect = yes } }
+		complete_effect = {
+			log = "[GetLogRoot]: BEA background contacts decision"
+			custom_effect_tooltip = BEA_contacts_tt
+			country_event = bea_gxc.6
+		}
+	}
+	BEA_gxc_execute_employment = {
+		icon = GFX_decision_cash_flow
+		allowed = { tag = GXC }
+		visible = {
+			has_country_flag = BEA_employment_financed
+			NOT = { has_country_flag = BEA_employment_implemented }
+			OR = { GXC_is_phase_1_trigger = yes china_is_aligned_with_federalists = yes }
+		}
+		available = { has_active_mission = GXC_industrial_stabilisation_mission_timer }
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { factor = 0 }
+		complete_effect = { BEA_gxc_execute_employment_effect = yes }
 	}
 	BEA_gxc_review_agrarian = {
 		icon = GFX_decision_cash_flow
@@ -28,7 +46,7 @@ BEA_gxc_commitments_category = {
 	BEA_gxc_review_employment = {
 		icon = GFX_decision_cash_flow
 		allowed = { tag = GXC }
-		visible = { has_country_flag = BEA_pledge_employment }
+		visible = { has_country_flag = BEA_pledge_employment NOT = { has_country_flag = BEA_employment_implemented } }
 		available = { always = no }
 		ai_will_do = { factor = 0 }
 		complete_effect = { }

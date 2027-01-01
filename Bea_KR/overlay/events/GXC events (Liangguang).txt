@@ -194,13 +194,9 @@ country_event = { #Warring Factions in Eastern Guangdong
 		trigger = {
 			has_country_flag = BEA_gxc_story_enabled
 			GXC_is_phase_1_trigger = yes
-			800 = { check_variable = { THIS.GXC_introgame_local_KMT_strength_var > 0 } }
 		}
 		ai_chance = { base = 0 }
-		set_country_flag = BEA_pledge_agrarian
-		add_stability = 0.02
-		800 = { BEA_gxc_transfer_kmt_to_upc_effect = yes }
-		custom_effect_tooltip = BEA_agrarian_debt_tt
+		country_event = { id = bea_gxc.2 days = 1 }
 	}
 
 }
@@ -253,6 +249,8 @@ country_event = { #Anti-Concessionist Violence in Canton
 		}
 		ai_chance = { base = 0 }
 		set_country_flag = BEA_pledge_labour
+		add_to_variable = { BEA_labour_trust_var = 10 }
+		add_political_power = -10
 		592 = { GXC_introgame_UPC_add_state_strength_effect = yes }
 		custom_effect_tooltip = BEA_labour_debt_tt
 	}
@@ -431,9 +429,9 @@ country_event = { #Black Monday Devastates Canton
 		}
 		ai_chance = { base = 0 }
 		set_country_flag = BEA_pledge_employment
-		add_political_power = -20
 		592 = { GXC_introgame_UPC_add_state_strength_effect = yes }
 		custom_effect_tooltip = BEA_employment_debt_tt
+		country_event = { id = bea_gxc.30 days = 1 }
 	}
 
 	after = {
@@ -4890,6 +4888,10 @@ country_event = { #The Strife of Guangzhou
 			add_idea = GXC_liangguangs_developing_economy3
 		}
 		custom_effect_tooltip = GXC_industry_tree_available_tt
+		if = {
+			limit = { has_country_flag = BEA_employment_implemented }
+			country_event = { id = bea_gxc.34 days = 1 }
+		}
 		hidden_effect = {
 			if = { #Failsafe
 				limit = { has_active_mission = GXC_industrial_stabilisation_mission_timer }

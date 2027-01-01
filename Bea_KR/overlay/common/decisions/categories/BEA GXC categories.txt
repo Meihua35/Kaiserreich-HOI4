@@ -6,7 +6,7 @@ BEA_gxc_commitments_category = {
 		has_country_flag = BEA_gxc_story_enabled
 		OR = {
 			GXC_is_phase_1_trigger = yes
-			AND = { GXC_is_phase_2_trigger = yes has_country_leader = { character = GXC_chen_jiongming } }
+			AND = { OR = { GXC_is_phase_2_trigger = yes GXC_is_phase_3_trigger = yes } china_is_aligned_with_federalists = yes }
 		}
 	}
 	visible_when_empty = yes

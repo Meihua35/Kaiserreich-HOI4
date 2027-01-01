@@ -1,27 +1,19 @@
-# Bea GXC — opening prototype (0.0.1)
+# Bea GXC opening prototype 0.0.2 — test overlay
 
-Local experimental overlay for the supplied KR source snapshot. **NOT tested in HOI4** and not a standalone mod. No live GitHub files changed. Narrative localisation is placeholder draft, not final authorial text.
+Based on the uploaded KR snapshot and 0.0.1 overlay. Not runtime tested. All narrative localisation is provisional. Copy overlay/. into the same disposable submod, replacing matching files. **Do not replace your descriptor or external .mod.** New full-file override: `common/scripted_effects/GXC effects (Liangguang).txt`; compare it with your installed baseline before use. Keep a backup. Start a fresh game.
 
-## Installation
-Use a disposable copy of the *full playable* KR version matching `kr.zip`. Compare the existing `events/GXC events (Liangguang).txt` SHA-256 with the baseline below before replacing it. Copy the contents of `overlay/` to that copy's root, merging directories. Do not apply to Steam Workshop's live folder or combine with other GXC event overrides without merging the changes. Alternatively, inspect the changed file and five new files in the ZIP and commit them to a separate development branch. Uninstall by restoring the original event file and removing the five BEA files. Start a new game.
-
-Baseline original GXC event SHA-256: 8dbd1821cb41050e4172ca393ae9ae8530bfe17bc09d87d1318f0ed87e386942
-
-## What is included
-- Human GXC opt-in after stock event .001. No AI changes intended.
-- .002 conditional direct transfer from KMT to UPC in Shaoguan, capped at 2; +2 percentage points stability; agrarian debt flag.
-- .003 labour pledge: stock UPC strength effect in Guangzhou; preserves stock workers unrest.
-- .007 employment pledge: stock UPC strength effect in Guangzhou, -20 PP (provisional); preserves Black Monday idea swaps.
-- .010 conditional willingness to join a cabinet (2 of 3 commitments). .600 stores a pending appointment, no actual recruitable character yet.
-- One 25 PP background intervention during the Federalist minigame in Shaoguan, if UPC does not fully control it. Uses stock effect. Pledges displayed as unavailable ledger decisions. No fulfilment or penalties implemented yet.
-- All new options disabled for AI by opt-in + weights. Existing options untouched. If declining the story or choosing a different side, the stock outcome remains; the KMT career is deferred. No art added; stock event GFX used.
+## Changes
+- .002 opens a negotiation event. Accept the guarantees: stability +2 percentage points; agrarian trust +10, organisation +5 (stored variables, no ongoing effects yet). 70% success/30% failure. On success transfer up to 2 existing KMT points in Shaoguan, and block ordinary KMT influence additions there for 120 days while not playing the rival faction. NPA gains, direct stock faction-elimination transfers and later post-victory unrest are not blocked. This is not a literal map removal. On failure the guarantees and goodwill remain.
+- .003 adds a costly labour-rights pledge rather than just generic moderation (-10 PP, +10 stored labour trust; stock +1 UPC and worker unrest preserved). Enforcement deferred.
+- .007 opens three economic discussions: public works (-15 PP and -10 CP army option, or -30 PP municipal), credit (-90 or -45 PP), merchants (-15 PP optional). Political power is an abstract financing/political cost, not literal currency or a persistent debt system. Once industrial stabilisation mission is active, the free implementation decision reduces the industrial timer by 150/240 days (+45 with merchant pact), agriculture by 60 days if active. Active mission checks prevent editing a finished timer. Stock recovery event .201 produces a follow-up when implemented. Recovery reward: +2% stability, stock UPC point in phase 1 if not eliminated, or DSP influence under federal government (plus merchants if agreement).
+- Shaoguan contact decision now opens a visible event and logs both decision and successful execution. Stock effect recalculates map and checks victory; refunds PP if state already secured at response. Root cause of old report not proven.
+- KR faction colour codes used, UTF-8 BOM localisation.
 
 ## Smoke tests
-1. Start a fresh 1936 GXC game, accept/decline opt-in after .001; ensure ordinary .002/.003/.007 choices still work.
-2. Test .002 with local KMT 2, 1, 0: transfer 2, 1, or option hidden respectively; no negative points or regionalist loss; regional sum remains five and total 30. Check map UI refresh.
-3. Confirm .003 still applies workers unrest; .007 swaps both stock ideas. Test each pledge independently, check ledger persists through save/reload.
-4. Test .010 Federalist selection with 0, 1, 2, 3 pledges, then victory .600. Pending cabinet flag only with two or more; without it Bea stays outside. No actual appointment yet. Check one-time decision and minigame finish, stock unit and character recruitment, no new decisions after a rival victory.
-5. Play AI observer/decline opt-in control, compare event paths. Examine error.log for BEA keys, unknown effects, icon references or category loading. Do not use this prototype as a production build before these checks.
+1. Test .002 accept/decline, success/failure; check 30 total points, 5 per region, KMT cannot gain in Shaoguan during ceasefire; NPA can gain, ceasefire expires. Start fresh on rival path and confirm ordinary KMT gains work.
+2. .003 retains worker unrest, new pledge shows in ledger.
+3. .007 retains Black Monday idea swaps; check all funding options and PP/CP. Complete Initiate Economic Stabilisation, click implement, verify timer deltas and .201 follow-up; no double implementation. Verify no errors if agriculture already recovered.
+4. After choosing Federalists but before full Shaoguan control, click contacts, accept event, compare regional points and check game.log for BEA contact entries. Check last-point victory and refund path.
+5. Check localisation colours, save/reload, AI/non-opt-in control.
 
-## Next milestone
-Recruitable advisor/office plus real promise fulfillment and deadlines, distinct democratic and economic conditions, phase 2 reform tree/focus hooks. Portraits and final localisation separate. The thresholds/costs are provisional design choices, not historical estimates. No historical art or generated portrait assets included.
+Known limits: no actual recruitable Bea character or agrarian/labour enforcement yet; no real loan balance or repayment; no post-unification content. Numbers provisional. No GitHub edits.
