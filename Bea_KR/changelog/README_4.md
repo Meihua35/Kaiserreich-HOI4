@@ -1,0 +1,29 @@
+# Bea GXC provincial prototype 0.0.4
+
+Built from the previously supplied 0.0.3 ZIP and uploaded KR snapshot, not a fresh checkout of your latest branch. Install by merging into `Bea_KR/` and copying `overlay/.` into your local test submod. Preserve descriptor files and your own localisation edits; review the diff first. No GitHub writes. No new opening balance changes. Full restart recommended for new character, traits, events and scripted localisation.
+
+## New content
+- Actual civilian political advisor `BEA_beatrice_wong` with provisional trait: +10% PP gain factor, +5% infrastructure construction speed, -10% political advisor cost factor. Zero hiring cost (offer earned via opening commitments), standard advisor slot, unknown-female stock placeholder portrait. Recruitment on Federalist victory; cabinet availability still requires two of the three commitments. Outside-government story remains available. Hiring and character transfer need runtime verification.
+- Three new bounded indices: Peng's personal confidence, active gentry obstruction, active merchant obstruction. These are distinct from KR party popularity. Start/migrate with values derived from opening flags and prior registration. Added dialogue, opposition hearings and political-office-specific event.
+- Recognition triggers a landed/merchant backlash. Tenancy pilot now costs 25 PP and occupies one civilian factory for 45 days, then leads to a disputed ruling. First-time institutional setup effects do not repeat on retry. At 35+ gentry obstruction, the negotiated ruling option is unavailable and direct enforcement costs an additional 20 PP and 2% stability. Failure can cost further agrarian trust if CHI borders GXC. Civil negotiation and concessions can reduce obstruction; concessions cost trust. This is not yet a civil-war or coup mechanic.
+- Hook stock .241, .305, .625 labour events (coal dispute, Chen's mediation doctrine, union political status), .242 merchant affairs, .646 Haifeng gentry, .221 road-building conditions, .301 gambling/salt-tax reform. Keep the original options and rewards; additional hooks only when opted in and initialized. Our .43 now handles workplace hearings, not a second independent-union policy decision. It requires both stock labour discussions, plus the focus. .625.b records independent political organisation, .625.a/.c remove it.
+- New flavour: dinner and voluntary exile, Agnes/Edward and press independence, family accounts, mathematics, Peng correspondence, public criticism of repression, commerce, forced labour, penal law. Separate LKMT reports for actual phase-one insurgency and ownership/control of Nanjing (state 613). These are reports and small relationship effects, not diplomatic treaties or a comprehensive China tag system.
+- Existing PP financing, recovery and original focus durations unchanged for controlled playtesting. New factory-occupation project follows stock Three Year Plan pattern. No public debt repayment or monetary conversion yet. No new focus file, full coup/rebellion, general, operative, second-in-command or permanent national reconstruction mechanics yet.
+
+## Existing 0.0.3 saves
+Start HOI4 after updating. Load a Federalist phase 2 or 3 save where you opted in. Select `Update the provincial records (v0.0.4)` in the Wong decision category. It initializes only the new indices, recruits the advisor and reevaluates the existing appointment criteria without repeating opening costs or rewards. It cannot infer stock event options selected before this patch. If the coal and collective bargaining events already occurred, set the following flags by console based on what actually happened (do not replay them on the main save):
+```
+eval_effect set_country_flag = BEA_coal_protest_resolved
+eval_effect set_country_flag = BEA_bargaining_debated
+```
+If you previously repressed the coal protest, also set `BEA_coal_protest_repressed`; if .625 already fired with the independent-union option, set `BEA_independent_union_policy` and `BEA_labour_guarantees_enacted`. Existing completed pilots are retained. Old saves can miss reactions that only fire on new stock choices.
+
+## Debug
+Enable with `eval_effect set_country_flag = BEA_debug_enabled`; a harmless repeatable test decision appears. Disable with `eval_effect clr_country_flag = BEA_debug_enabled`. Use `eval_effect set_variable = { BEA_gentry_obstruction_var = 40 }` in a disposable GXC save to test high opposition. Test .51 via natural project or a disposable save with `BEA_tenancy_pilot_pending`; avoid manually replaying earlier events in the main save.
+
+## Smoke tests
+1. On a migrated or fresh victory save, check the advisor appears and can be hired at zero cost if willing. The ledger should distinguish in-office vs available vs independent; only actual hire enables Governor conference. Check character/advisor icon and trait in UI.
+2. Recognise associations, choose backlash response, verify gentry values. Complete stock .224 and prerequisites. Start 45-day pilot, confirm one civilian factory reserved, then dispute after 14 days. Compare obstruction 34 vs 35, and all three responses when available; retry failure without farming setup gains. Hearing should lower obstruction.
+3. Test .241/.305 in both orders, then workplace project. Verify .625 decisions update the ledger; compare stock effects to baseline, non-opt-in run should be unchanged. Check road-work and merchant hooks.
+4. Watch for scheduled dinner/editor/family/math events. Test reports only when CHI satisfies corresponding phase or ownership conditions. Check debug event has no policy reward.
+5. Check `error.log` for BEA errors, save/reload. No runtime validation here; every numerical value, prose and placeholder art is provisional. Existing files overwritten: GXC events and GXC scripted effects (the latter unchanged from 0.0.3). New character and trait files are additive. Do not overwrite your newer local text without diffing.

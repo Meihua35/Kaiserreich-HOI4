@@ -1,0 +1,7 @@
+*.mod text eol=lf
+*.yml text eol=lf
+*.md  text eol=lf
+*.gfx text eol=lf
+*.gui text eol=lf
+# New BEA scripts only; keep upstream overrides under existing policy.
+BEA*.txt text eol=lf
