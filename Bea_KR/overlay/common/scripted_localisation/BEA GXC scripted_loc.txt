@@ -1,0 +1,30 @@
+defined_text = {
+	name = BEA_GetAgrarianStatus
+	text = { trigger = { has_country_flag = BEA_tenancy_pilot_complete } localization_key = BEA_status_pilot }
+	text = { trigger = { has_country_flag = BEA_associations_recognised } localization_key = BEA_status_recognised }
+	text = { trigger = { has_country_flag = BEA_pledge_agrarian } localization_key = BEA_status_pending }
+	text = { localization_key = BEA_status_none }
+}
+
+defined_text = {
+	name = BEA_GetLabourStatus
+	text = { trigger = { has_country_flag = BEA_labour_guarantees_enacted } localization_key = BEA_status_legislated }
+	text = { trigger = { has_country_flag = BEA_pledge_labour } localization_key = BEA_status_pending }
+	text = { localization_key = BEA_status_none }
+}
+
+defined_text = {
+	name = BEA_GetEmploymentStatus
+	text = { trigger = { has_country_flag = BEA_employment_recovery_observed } localization_key = BEA_status_recovery }
+	text = { trigger = { has_country_flag = BEA_employment_implemented } localization_key = BEA_status_implemented }
+	text = { trigger = { has_country_flag = BEA_employment_financed } localization_key = BEA_status_financed }
+	text = { trigger = { has_country_flag = BEA_pledge_employment } localization_key = BEA_status_pending }
+	text = { localization_key = BEA_status_none }
+}
+
+defined_text = {
+	name = BEA_GetTruceStatus
+	text = { trigger = { has_country_flag = BEA_truce_agreed } localization_key = BEA_status_truce_agreed }
+	text = { trigger = { has_country_flag = BEA_truce_failed } localization_key = BEA_status_truce_failed }
+	text = { localization_key = BEA_status_none }
+}

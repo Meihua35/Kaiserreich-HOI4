@@ -250,6 +250,7 @@ country_event = { #Anti-Concessionist Violence in Canton
 		ai_chance = { base = 0 }
 		set_country_flag = BEA_pledge_labour
 		add_to_variable = { BEA_labour_trust_var = 10 }
+		add_to_variable = { BEA_influence_var = 5 }
 		add_political_power = -10
 		592 = { GXC_introgame_UPC_add_state_strength_effect = yes }
 		custom_effect_tooltip = BEA_labour_debt_tt
@@ -5390,6 +5391,15 @@ country_event = { #Dealing with the Dealing with the King of Peasants
 			add_popularity = { ideology = radical_socialist popularity = 0.07 }
 			GXC_DSP_medium_effect = yes
 			UPC_ext_enthusiasm_medium_effect = yes
+			if = {
+				limit = { has_country_flag = BEA_gxc_story_enabled }
+				set_country_flag = BEA_peng_arrangement_accepted
+				if = {
+					limit = { has_country_flag = BEA_pledge_agrarian }
+					add_to_variable = { BEA_agrarian_trust_var = 5 }
+					custom_effect_tooltip = BEA_peng_accept_tt
+				}
+			}
 		}
 		else = {
 			add_popularity = { ideology = radical_socialist popularity = 0.07 }
@@ -5413,6 +5423,14 @@ country_event = { #Dealing with the Dealing with the King of Peasants
 			limit = { china_is_aligned_with_federalists = yes }
 			GXC_SAF_medium_effect = yes
 			GXC_YUE_medium_effect = yes
+			if = {
+				limit = { has_country_flag = BEA_gxc_story_enabled has_country_flag = BEA_pledge_agrarian }
+				set_country_flag = BEA_peng_arrangement_rejected
+				add_to_variable = { BEA_agrarian_trust_var = -10 }
+				clamp_variable = { var = BEA_agrarian_trust_var min = 0 max = 100 }
+				UPC_sub_enthusiasm_small_effect = yes
+				custom_effect_tooltip = BEA_peng_reject_tt
+			}
 		}
 		else = {
 			GXC_CMC_medium_effect = yes

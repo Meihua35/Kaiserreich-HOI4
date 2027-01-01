@@ -1,0 +1,7 @@
+BEA_gxc_provincial_programme_trigger = {
+	tag = GXC
+	is_ai = no
+	has_country_flag = BEA_gxc_story_enabled
+	china_is_aligned_with_federalists = yes
+	OR = { GXC_is_phase_2_trigger = yes GXC_is_phase_3_trigger = yes }
+}

@@ -15,6 +15,10 @@ country_event = {
 		set_variable = { BEA_agrarian_trust_var = 0 }
 		set_variable = { BEA_agrarian_organisation_var = 0 }
 		set_variable = { BEA_labour_trust_var = 0 }
+		set_variable = { BEA_influence_var = 0 }
+		set_variable = { BEA_credit_commitment_var = 0 }
+		set_variable = { BEA_employment_outlay_var = 0 }
+		set_variable = { BEA_tenancy_implementation_var = 0 }
 	}
 	option = { name = bea_gxc.1.b ai_chance = { base = 100 } }
 }
@@ -46,9 +50,11 @@ country_event = {
 		if = {
 			limit = { has_country_flag = BEA_willing_to_serve }
 			set_country_flag = BEA_cabinet_offer_pending
+			add_to_variable = { BEA_influence_var = 5 }
 			custom_effect_tooltip = BEA_cabinet_pending_tt
 		}
 		else = { custom_effect_tooltip = BEA_outside_tt }
+		country_event = { id = bea_gxc.40 days = 5 }
 	}
 }
 
@@ -66,6 +72,7 @@ country_event = {
 		set_country_flag = BEA_pledge_agrarian
 		add_to_variable = { BEA_agrarian_trust_var = 10 }
 		add_to_variable = { BEA_agrarian_organisation_var = 5 }
+		add_to_variable = { BEA_influence_var = 5 }
 		add_stability = 0.02
 		custom_effect_tooltip = BEA_agrarian_debt_tt
 		custom_effect_tooltip = BEA_agrarian_goodwill_tt
@@ -89,6 +96,7 @@ country_event = {
 	option = {
 		name = bea_gxc.3.a
 		set_country_flag = BEA_truce_agreed
+		add_to_variable = { BEA_influence_var = 5 }
 		800 = {
 			set_state_flag = { flag = BEA_shaoguan_ceasefire days = 120 value = 1 }
 			BEA_gxc_transfer_kmt_to_upc_effect = yes
@@ -146,12 +154,14 @@ country_event = {
 		trigger = { NOT = { command_power < 10 } }
 		add_command_power = -10
 		add_political_power = -15
+		add_to_variable = { BEA_employment_outlay_var = 15 }
 		set_country_flag = BEA_army_public_works
 		country_event = { id = bea_gxc.31 days = 2 }
 	}
 	option = {
 		name = bea_gxc.30.b
 		add_political_power = -30
+		add_to_variable = { BEA_employment_outlay_var = 30 }
 		set_country_flag = BEA_municipal_public_works
 		country_event = { id = bea_gxc.31 days = 2 }
 	}
@@ -167,13 +177,17 @@ country_event = {
 	option = {
 		name = bea_gxc.31.a
 		add_political_power = -90
+		add_to_variable = { BEA_employment_outlay_var = 90 }
 		set_country_flag = BEA_loan_full
+		set_variable = { BEA_credit_commitment_var = 90 }
 		country_event = { id = bea_gxc.32 days = 2 }
 	}
 	option = {
 		name = bea_gxc.31.b
 		add_political_power = -45
+		add_to_variable = { BEA_employment_outlay_var = 45 }
 		set_country_flag = BEA_loan_limited
+		set_variable = { BEA_credit_commitment_var = 45 }
 		country_event = { id = bea_gxc.32 days = 2 }
 	}
 }
@@ -188,13 +202,16 @@ country_event = {
 	option = {
 		name = bea_gxc.32.a
 		add_political_power = -15
+		add_to_variable = { BEA_employment_outlay_var = 15 }
 		set_country_flag = BEA_merchant_employment_pact
 		set_country_flag = BEA_employment_financed
+		add_to_variable = { BEA_influence_var = 5 }
 		custom_effect_tooltip = BEA_employment_financed_tt
 	}
 	option = {
 		name = bea_gxc.32.b
 		set_country_flag = BEA_employment_financed
+		add_to_variable = { BEA_influence_var = 5 }
 		custom_effect_tooltip = BEA_employment_financed_tt
 	}
 }
@@ -209,6 +226,7 @@ country_event = {
 	option = {
 		name = bea_gxc.34.a
 		set_country_flag = BEA_employment_recovery_observed
+		add_to_variable = { BEA_influence_var = 10 }
 		add_stability = 0.02
 		if = {
 			limit = { GXC_is_phase_1_trigger = yes NOT = { has_country_flag = GXC_introminigame_UPC_eliminated_flag } }
@@ -223,4 +241,116 @@ country_event = {
 			}
 		}
 	}
+}
+
+# Provincial follow-up. These are initial institutions, not completed land reform.
+country_event = {
+	id = bea_gxc.40
+	title = bea_gxc.40.t
+	desc = bea_gxc.40.d
+	picture = GFX_report_event_GXC_guangzhou_government_building
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { BEA_gxc_provincial_programme_trigger = yes }
+	option = { name = bea_gxc.40.a }
+}
+country_event = {
+	id = bea_gxc.41
+	title = bea_gxc.41.t
+	desc = bea_gxc.41.d
+	picture = GFX_report_event_GXC_peng_pai_writing
+	is_triggered_only = yes
+	trigger = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_pledge_agrarian NOT = { has_country_flag = BEA_associations_recognised } }
+	option = {
+		name = bea_gxc.41.a
+		set_country_flag = BEA_associations_recognised
+		add_to_variable = { BEA_agrarian_trust_var = 15 }
+		add_to_variable = { BEA_agrarian_organisation_var = 10 }
+		add_to_variable = { BEA_influence_var = 5 }
+		add_stability = -0.02
+		GXC_DSP_small_effect = yes
+		UPC_add_enthusiasm_small_effect = yes
+		custom_effect_tooltip = BEA_recognition_tt
+	}
+	option = {
+		name = bea_gxc.41.b
+		add_to_variable = { BEA_agrarian_trust_var = -5 }
+		clamp_variable = { var = BEA_agrarian_trust_var min = 0 max = 100 }
+		GXC_GIM_small_effect = yes
+		custom_effect_tooltip = BEA_delay_tt
+	}
+}
+country_event = {
+	id = bea_gxc.42
+	title = bea_gxc.42.t
+	desc = bea_gxc.42.d
+	picture = GFX_report_event_GXC_peng_pai_writing
+	is_triggered_only = yes
+	trigger = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_associations_recognised NOT = { has_country_flag = BEA_tenancy_pilot_complete } }
+	option = {
+		name = bea_gxc.42.a
+		set_country_flag = BEA_tenancy_pilot_complete
+		add_to_variable = { BEA_tenancy_implementation_var = 20 }
+		add_to_variable = { BEA_agrarian_trust_var = 10 }
+		add_to_variable = { BEA_influence_var = 5 }
+		add_stability = -0.02
+		if = {
+			limit = { has_completed_focus = GXC_rural_educational_effort }
+			add_to_variable = { BEA_tenancy_implementation_var = 10 }
+			add_to_variable = { BEA_agrarian_organisation_var = 5 }
+			custom_effect_tooltip = BEA_education_pilot_tt
+		}
+		UPC_add_enthusiasm_small_effect = yes
+		custom_effect_tooltip = BEA_tenancy_pilot_tt
+	}
+	option = {
+		name = bea_gxc.42.b
+		add_to_variable = { BEA_agrarian_trust_var = -5 }
+		clamp_variable = { var = BEA_agrarian_trust_var min = 0 max = 100 }
+		GXC_GIM_small_effect = yes
+		custom_effect_tooltip = BEA_delay_tt
+	}
+}
+country_event = {
+	id = bea_gxc.43
+	title = bea_gxc.43.t
+	desc = bea_gxc.43.d
+	picture = GFX_report_event_GXC_guangzhou_government_building
+	is_triggered_only = yes
+	trigger = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_pledge_labour NOT = { has_country_flag = BEA_labour_guarantees_enacted } }
+	option = {
+		name = bea_gxc.43.a
+		set_country_flag = BEA_labour_guarantees_enacted
+		add_to_variable = { BEA_labour_trust_var = 15 }
+		add_to_variable = { BEA_influence_var = 5 }
+		add_stability = -0.02
+		GXC_DSP_small_effect = yes
+		UPC_add_enthusiasm_small_effect = yes
+		custom_effect_tooltip = BEA_labour_enacted_tt
+	}
+	option = {
+		name = bea_gxc.43.b
+		add_to_variable = { BEA_labour_trust_var = -5 }
+		clamp_variable = { var = BEA_labour_trust_var min = 0 max = 100 }
+		custom_effect_tooltip = BEA_delay_tt
+	}
+}
+
+country_event = {
+	id = bea_gxc.44
+	title = bea_gxc.44.t
+	desc = bea_gxc.44.d
+	picture = GFX_report_event_GXC_peng_pai_writing
+	is_triggered_only = yes
+	trigger = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_peng_arrangement_rejected has_country_flag = BEA_associations_recognised }
+	option = {
+		name = bea_gxc.44.a
+		clr_country_flag = BEA_peng_arrangement_rejected
+		set_country_flag = BEA_peng_arrangement_accepted
+		add_to_variable = { BEA_agrarian_trust_var = 10 }
+		GXC_DSP_small_effect = yes
+		add_stability = -0.01
+		custom_effect_tooltip = BEA_reopened_tt
+	}
+	option = { name = bea_gxc.44.b }
 }
