@@ -1,0 +1,32 @@
+# State scope. Preserve the stock five-point regional pool; target KMT only.
+BEA_gxc_transfer_kmt_to_upc_effect = {
+	if = {
+		limit = { GXC = { GXC_is_phase_1_trigger = yes } }
+		if = {
+			limit = { check_variable = { THIS.GXC_introgame_local_KMT_strength_var > 1 } }
+			add_to_variable = { THIS.GXC_introgame_local_UPC_strength_var = 2 }
+			subtract_from_variable = { THIS.GXC_introgame_local_KMT_strength_var = 2 }
+			custom_effect_tooltip = BEA_transfer_two_tt
+		}
+		else_if = {
+			limit = { check_variable = { THIS.GXC_introgame_local_KMT_strength_var > 0 } }
+			add_to_variable = { THIS.GXC_introgame_local_UPC_strength_var = 1 }
+			subtract_from_variable = { THIS.GXC_introgame_local_KMT_strength_var = 1 }
+			custom_effect_tooltip = BEA_transfer_one_tt
+		}
+		GXC_introgame_calculate_total_strength_effect = yes
+	}
+}
+# Two of the three opening commitments suffice for provisional willingness to enter government.
+BEA_gxc_assess_appointment_effect = {
+	if = {
+		limit = {
+			OR = {
+				AND = { has_country_flag = BEA_pledge_agrarian has_country_flag = BEA_pledge_labour }
+				AND = { has_country_flag = BEA_pledge_agrarian has_country_flag = BEA_pledge_employment }
+				AND = { has_country_flag = BEA_pledge_labour has_country_flag = BEA_pledge_employment }
+			}
+		}
+		set_country_flag = BEA_willing_to_serve
+	}
+}

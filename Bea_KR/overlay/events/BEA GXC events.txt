@@ -1,0 +1,50 @@
+add_namespace = bea_gxc
+
+country_event = {
+	id = bea_gxc.1
+	title = bea_gxc.1.t
+	desc = bea_gxc.1.d
+	picture = GFX_report_event_GXC_guangdong_guangzhou_troops_2
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { tag = GXC is_ai = no GXC_is_phase_1_trigger = yes }
+	option = {
+		name = bea_gxc.1.a
+		ai_chance = { base = 0 }
+		set_country_flag = BEA_gxc_story_enabled
+	}
+	option = { name = bea_gxc.1.b ai_chance = { base = 100 } }
+}
+
+country_event = {
+	id = bea_gxc.10
+	title = bea_gxc.10.t
+	desc = { text = bea_gxc.10.d.yes trigger = { has_country_flag = BEA_willing_to_serve } }
+	desc = { text = bea_gxc.10.d.no trigger = { NOT = { has_country_flag = BEA_willing_to_serve } } }
+	picture = GFX_report_event_GXC_chen_jiongming
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { tag = GXC has_country_flag = BEA_gxc_story_enabled has_country_flag = GXC_introminigame_choose_UPC_side_flag }
+	immediate = { hidden_effect = { BEA_gxc_assess_appointment_effect = yes } }
+	option = { name = bea_gxc.10.a }
+}
+
+country_event = {
+	id = bea_gxc.20
+	title = bea_gxc.20.t
+	desc = bea_gxc.20.d
+	picture = GFX_report_event_GXC_chen_jiongming
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { tag = GXC has_country_flag = BEA_gxc_story_enabled GXC_is_phase_2_trigger = yes }
+	immediate = { hidden_effect = { BEA_gxc_assess_appointment_effect = yes } }
+	option = {
+		name = bea_gxc.20.a
+		if = {
+			limit = { has_country_flag = BEA_willing_to_serve }
+			set_country_flag = BEA_cabinet_offer_pending
+			custom_effect_tooltip = BEA_cabinet_pending_tt
+		}
+		else = { custom_effect_tooltip = BEA_outside_tt }
+	}
+}

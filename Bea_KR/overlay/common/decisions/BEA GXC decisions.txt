@@ -1,0 +1,36 @@
+BEA_gxc_commitments_category = {
+	BEA_gxc_background_contacts = {
+		icon = GFX_decision_cash_flow
+		allowed = { tag = GXC }
+		visible = { GXC_is_phase_1_trigger = yes has_country_flag = GXC_introminigame_choose_UPC_side_flag has_country_flag = BEA_gxc_story_enabled }
+		available = { 800 = { GXC_introgame_UPC_state_total_control_trigger = no } }
+		cost = 25
+		fire_only_once = yes
+		ai_will_do = { factor = 0 }
+		complete_effect = { 800 = { GXC_introgame_UPC_add_state_strength_effect = yes } }
+	}
+	BEA_gxc_review_agrarian = {
+		icon = GFX_decision_cash_flow
+		allowed = { tag = GXC }
+		visible = { has_country_flag = BEA_pledge_agrarian }
+		available = { always = no }
+		ai_will_do = { factor = 0 }
+		complete_effect = { }
+	}
+	BEA_gxc_review_labour = {
+		icon = GFX_decision_cash_flow
+		allowed = { tag = GXC }
+		visible = { has_country_flag = BEA_pledge_labour }
+		available = { always = no }
+		ai_will_do = { factor = 0 }
+		complete_effect = { }
+	}
+	BEA_gxc_review_employment = {
+		icon = GFX_decision_cash_flow
+		allowed = { tag = GXC }
+		visible = { has_country_flag = BEA_pledge_employment }
+		available = { always = no }
+		ai_will_do = { factor = 0 }
+		complete_effect = { }
+	}
+}

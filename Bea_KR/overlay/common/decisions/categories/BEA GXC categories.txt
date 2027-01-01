@@ -1,0 +1,13 @@
+BEA_gxc_commitments_category = {
+	icon = GFX_decision_category_GXC_trouble_in_twin_provinces_category
+	priority = 90
+	allowed = { tag = GXC }
+	visible = {
+		has_country_flag = BEA_gxc_story_enabled
+		OR = {
+			GXC_is_phase_1_trigger = yes
+			AND = { GXC_is_phase_2_trigger = yes has_country_leader = { character = GXC_chen_jiongming } }
+		}
+	}
+	visible_when_empty = yes
+}
