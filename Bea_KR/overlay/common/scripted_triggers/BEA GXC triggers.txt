@@ -5,3 +5,8 @@ BEA_gxc_provincial_programme_trigger = {
 	china_is_aligned_with_federalists = yes
 	OR = { GXC_is_phase_2_trigger = yes GXC_is_phase_3_trigger = yes }
 }
+
+# Any opening intervention, not only a successful ceasefire.
+BEA_gxc_opening_support_trigger = {
+    OR = { has_country_flag = BEA_pledge_agrarian has_country_flag = BEA_pledge_labour has_country_flag = BEA_pledge_employment }
+}

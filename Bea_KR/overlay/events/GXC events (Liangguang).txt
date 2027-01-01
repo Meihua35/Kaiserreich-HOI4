@@ -5348,15 +5348,20 @@ country_event = { #Dealing with the Dealing with the King of Peasants
 		trigger = { china_is_aligned_with_kmt = yes }
 	}
 	desc = {
+		text = BEA_005_peng_stock_desc
+		trigger = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_005_compact_agenda }
+	}
+	desc = {
 		text = GXC.earlygame.224.d.2
-		trigger = { china_is_aligned_with_kmt = no }
+		trigger = { china_is_aligned_with_kmt = no NOT = { AND = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_005_compact_agenda } } }
 	}
 	picture = GFX_report_event_GXC_peng_pai_writing
 
 	is_triggered_only = yes
 
 	trigger = {
-		GXC_is_phase_2_trigger = yes
+        OR = { GXC_is_phase_2_trigger = yes AND = { BEA_gxc_provincial_programme_trigger = yes GXC_is_phase_3_trigger = yes } }
+        NOT = { AND = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_005_stock_peng_resolved } }
 	}
 
 	option = {
@@ -5402,7 +5407,16 @@ country_event = { #Dealing with the Dealing with the King of Peasants
 			UPC_ext_enthusiasm_medium_effect = yes
 			if = {
 				limit = { has_country_flag = BEA_gxc_story_enabled }
+                BEA_gxc_005_initialise_effect = yes
+                set_country_flag = BEA_005_stock_peng_resolved
+                clr_country_flag = BEA_005_compact_agenda
+                clr_country_flag = BEA_peng_arrangement_rejected
 				set_country_flag = BEA_peng_arrangement_accepted
+                set_country_flag = BEA_pledge_agrarian
+                add_to_variable = { BEA_wong_confidence_var = 5 }
+                add_to_variable = { BEA_peng_confidence_var = 5 }
+                add_to_variable = { BEA_military_distrust_var = 5 }
+                BEA_gxc_005_clamp_effect = yes
 				if = {
 					limit = { has_country_flag = BEA_pledge_agrarian }
 					add_to_variable = { BEA_agrarian_trust_var = 5 }
@@ -5433,8 +5447,15 @@ country_event = { #Dealing with the Dealing with the King of Peasants
 			GXC_SAF_medium_effect = yes
 			GXC_YUE_medium_effect = yes
 			if = {
-				limit = { has_country_flag = BEA_gxc_story_enabled has_country_flag = BEA_pledge_agrarian }
+				limit = { has_country_flag = BEA_gxc_story_enabled }
+                BEA_gxc_005_initialise_effect = yes
+                set_country_flag = BEA_005_stock_peng_resolved
+                clr_country_flag = BEA_005_compact_agenda
+                clr_country_flag = BEA_peng_arrangement_accepted
 				set_country_flag = BEA_peng_arrangement_rejected
+                add_to_variable = { BEA_wong_confidence_var = -10 }
+                add_to_variable = { BEA_peng_confidence_var = -10 }
+                BEA_gxc_005_clamp_effect = yes
 				add_to_variable = { BEA_agrarian_trust_var = -10 }
 				clamp_variable = { var = BEA_agrarian_trust_var min = 0 max = 100 }
 				UPC_sub_enthusiasm_small_effect = yes

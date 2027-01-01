@@ -46,18 +46,12 @@ country_event = {
 	picture = GFX_report_event_GXC_chen_jiongming
 	is_triggered_only = yes
 	fire_only_once = yes
-	trigger = { tag = GXC has_country_flag = BEA_gxc_story_enabled GXC_is_phase_2_trigger = yes }
+	trigger = { BEA_gxc_provincial_programme_trigger = yes }
 	immediate = { hidden_effect = { BEA_gxc_assess_appointment_effect = yes } }
 	option = {
 		name = bea_gxc.20.a
-		BEA_gxc_initialise_004_effect = yes
-		BEA_gxc_recruit_wong_effect = yes
-		if = {
-			limit = { has_country_flag = BEA_willing_to_serve }
-			set_country_flag = BEA_cabinet_offer_pending
-			add_to_variable = { BEA_influence_var = 5 } clamp_variable = { var = BEA_influence_var min = 0 max = 100 }
-			custom_effect_tooltip = BEA_cabinet_pending_tt
-		}
+		BEA_gxc_005_tick_effect = yes
+		if = { limit = { has_country_flag = BEA_willing_to_serve } custom_effect_tooltip = BEA_cabinet_pending_tt }
 		else = { custom_effect_tooltip = BEA_outside_tt }
 		country_event = { id = bea_gxc.40 days = 5 }
 		country_event = { id = bea_gxc.53 days = 12 }
@@ -363,11 +357,14 @@ country_event = {
 	desc = bea_gxc.44.d
 	picture = GFX_report_event_GXC_peng_pai_writing
 	is_triggered_only = yes
-	trigger = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_peng_arrangement_rejected has_country_flag = BEA_associations_recognised }
+	trigger = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_peng_arrangement_rejected }
 	option = {
 		name = bea_gxc.44.a
 		clr_country_flag = BEA_peng_arrangement_rejected
 		set_country_flag = BEA_peng_arrangement_accepted
+        set_country_flag = BEA_pledge_agrarian
+        add_to_variable = { BEA_wong_confidence_var = 5 }
+        BEA_gxc_005_clamp_effect = yes
 		add_to_variable = { BEA_agrarian_trust_var = 10 } clamp_variable = { var = BEA_agrarian_trust_var min = 0 max = 100 }
 		GXC_DSP_small_effect = yes
 		add_stability = -0.01
@@ -706,4 +703,89 @@ country_event = {
     is_triggered_only = yes
     trigger = { BEA_gxc_provincial_programme_trigger = yes }
     option = { name = bea_gxc.68.a }
+}
+
+# v0.0.5a — provisional scene text, tied to the post-victory coalition.
+country_event = {
+    id = bea_gxc.70
+    title = bea_gxc.70.t
+    desc = bea_gxc.70.d
+    picture = GFX_report_event_GXC_chen_jiongming
+    is_triggered_only = yes
+    trigger = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_005_cabinet_pending NOT = { has_country_flag = BEA_005_cabinet_considered } }
+    option = {
+        name = bea_gxc.70.a
+        clr_country_flag = BEA_005_cabinet_pending
+        set_country_flag = BEA_005_cabinet_considered
+        BEA_gxc_005_appoint_effect = yes
+    }
+    option = {
+        name = bea_gxc.70.b
+        clr_country_flag = BEA_005_cabinet_pending
+        set_country_flag = BEA_005_cabinet_considered
+        set_country_flag = BEA_005_office_declined
+        add_to_variable = { BEA_wong_confidence_var = -10 }
+        BEA_gxc_005_clamp_effect = yes
+    }
+}
+country_event = {
+    id = bea_gxc.71
+    title = bea_gxc.71.t
+    desc = { text = bea_gxc.71.d.truce trigger = { has_country_flag = BEA_truce_agreed } }
+    desc = { text = bea_gxc.71.d.failed trigger = { has_country_flag = BEA_truce_failed NOT = { has_country_flag = BEA_truce_agreed } } }
+    desc = { text = bea_gxc.71.d.other trigger = { NOT = { has_country_flag = BEA_truce_agreed } NOT = { has_country_flag = BEA_truce_failed } } }
+    picture = GFX_report_event_GXC_peng_pai_writing
+    is_triggered_only = yes
+    trigger = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_005_peng_meeting_pending NOT = { has_country_flag = BEA_005_peng_meeting_seen } }
+    option = {
+        name = bea_gxc.71.a
+        trigger = { NOT = { has_country_flag = BEA_005_stock_peng_resolved } }
+        clr_country_flag = BEA_005_peng_meeting_pending
+        set_country_flag = BEA_005_peng_meeting_seen
+        set_country_flag = BEA_005_compact_agenda
+        add_to_variable = { BEA_military_distrust_var = 10 }
+        BEA_gxc_005_clamp_effect = yes
+        country_event = { id = GXC.earlygame.224 days = 1 }
+    }
+    option = {
+        name = bea_gxc.71.b
+        clr_country_flag = BEA_005_peng_meeting_pending
+        set_country_flag = BEA_005_peng_meeting_seen
+        if = { limit = { NOT = { has_country_flag = BEA_005_stock_peng_resolved } } add_to_variable = { BEA_wong_confidence_var = -5 } }
+        BEA_gxc_005_clamp_effect = yes
+    }
+}
+country_event = {
+    id = bea_gxc.72
+    title = bea_gxc.72.t
+    desc = bea_gxc.72.d
+    picture = GFX_report_event_GXC_guangzhou_government_building
+    is_triggered_only = yes
+    trigger = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_005_review_pending has_country_flag = BEA_005_in_office }
+    option = {
+        name = bea_gxc.72.a
+        add_political_power = -10
+        add_to_variable = { BEA_chen_confidence_var = -5 }
+        custom_effect_tooltip = BEA_005_review_tt
+    }
+    option = {
+        name = bea_gxc.72.b
+        add_to_variable = { BEA_wong_confidence_var = -15 }
+        add_to_variable = { BEA_peng_confidence_var = -5 }
+        if = { limit = { has_country_flag = BEA_pledge_agrarian NOT = { has_country_flag = BEA_associations_recognised } } add_to_variable = { BEA_agrarian_trust_var = -5 } }
+    }
+    after = {
+        clr_country_flag = BEA_005_review_pending
+        set_country_flag = { flag = BEA_005_review_cooldown days = 90 value = 1 }
+        BEA_gxc_005_clamp_effect = yes
+    }
+}
+country_event = {
+    id = bea_gxc.73
+    title = bea_gxc.73.t
+    desc = bea_gxc.73.d
+    picture = GFX_report_event_GXC_chen_jiongming
+    is_triggered_only = yes
+    trigger = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_005_crisis_pending has_country_flag = BEA_005_in_office }
+    option = { name = bea_gxc.73.a BEA_gxc_005_resign_effect = yes UPC_sub_enthusiasm_small_effect = yes }
 }

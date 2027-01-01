@@ -35,6 +35,8 @@ defined_text = {
 defined_text = {
     name = BEA_GetOfficeStatus
     text = { trigger = { has_character = BEA_beatrice_wong BEA_beatrice_wong = { is_hired_as_advisor = yes } } localization_key = BEA_status_in_office }
-    text = { trigger = { has_country_flag = BEA_cabinet_offer_pending } localization_key = BEA_status_available }
+    text = { trigger = { has_country_flag = BEA_005_activation_failed } localization_key = BEA_005_status_failed }
+    text = { trigger = { has_country_flag = BEA_005_resigned } localization_key = BEA_005_status_resigned }
+    text = { trigger = { has_country_flag = BEA_005_cabinet_pending } localization_key = BEA_status_available }
     text = { localization_key = BEA_status_independent }
 }

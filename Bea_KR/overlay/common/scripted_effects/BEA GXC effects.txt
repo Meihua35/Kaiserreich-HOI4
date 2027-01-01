@@ -76,5 +76,113 @@ BEA_gxc_initialise_004_effect = {
     }
 }
 BEA_gxc_recruit_wong_effect = {
-    if = { limit = { NOT = { has_character = BEA_beatrice_wong } } BEA_beatrice_wong = { set_nationality = ROOT } }
+    if = {
+        limit = { NOT = { has_character = BEA_beatrice_wong } }
+        # Compatibility fallback only; a new game uses country history.
+        if = {
+            limit = { NOT = { has_country_flag = BEA_005_runtime_recruit_attempted } }
+            set_country_flag = BEA_005_runtime_recruit_attempted
+            recruit_character = BEA_beatrice_wong
+            log = "[GetLogRoot]: BEA 005 attempted old-save registration"
+        }
+    }
+    if = { limit = { has_character = BEA_beatrice_wong } log = "[GetLogRoot]: BEA 005 character registered" }
+    else = { log = "[GetLogRoot]: BEA 005 character registration FAILED" }
+}
+
+# v0.0.5a — political foundations. All country-scoped.
+BEA_gxc_005_initialise_effect = {
+    if = {
+        limit = { NOT = { has_country_flag = BEA_005_initialised } }
+        BEA_gxc_initialise_004_effect = yes
+        set_country_flag = BEA_005_initialised
+        set_variable = { BEA_wong_confidence_var = 45 }
+        set_variable = { BEA_chen_confidence_var = 50 }
+        set_variable = { BEA_military_distrust_var = 10 }
+        if = { limit = { has_country_flag = BEA_pledge_agrarian } add_to_variable = { BEA_wong_confidence_var = 8 } add_to_variable = { BEA_military_distrust_var = 15 } }
+        if = { limit = { has_country_flag = BEA_pledge_labour } add_to_variable = { BEA_wong_confidence_var = 8 } }
+        if = { limit = { has_country_flag = BEA_pledge_employment } add_to_variable = { BEA_wong_confidence_var = 8 } add_to_variable = { BEA_chen_confidence_var = 10 } }
+        if = { limit = { has_country_flag = BEA_truce_agreed } add_to_variable = { BEA_wong_confidence_var = 5 } }
+        # Historical truce remains recorded, but its phase-one military effect ends.
+        800 = { clr_state_flag = BEA_shaoguan_ceasefire }
+        if = {
+            limit = { OR = { has_country_flag = BEA_peng_arrangement_accepted has_country_flag = BEA_peng_arrangement_rejected } }
+            set_country_flag = BEA_005_stock_peng_resolved
+        }
+        clr_country_flag = BEA_cabinet_offer_pending
+        clr_country_flag = BEA_willing_to_serve
+        BEA_gxc_assess_appointment_effect = yes
+        BEA_gxc_recruit_wong_effect = yes
+        # Preserve a genuinely appointed adviser from an older save.
+        if = {
+            limit = { has_character = BEA_beatrice_wong BEA_beatrice_wong = { is_hired_as_advisor = yes } }
+            set_country_flag = BEA_005_in_office
+            set_country_flag = BEA_005_cabinet_considered
+        }
+        set_country_flag = { flag = BEA_005_review_cooldown days = 90 value = 1 }
+        log = "[GetLogRoot]: BEA 005 political records initialised"
+    }
+}
+BEA_gxc_005_appoint_effect = {
+    BEA_gxc_recruit_wong_effect = yes
+    if = {
+        limit = { has_character = BEA_beatrice_wong }
+        set_country_flag = BEA_005_appointing
+        activate_advisor = BEA_beatrice_wong_advisor
+        if = {
+            limit = { BEA_beatrice_wong = { is_hired_as_advisor = yes } }
+            set_country_flag = BEA_005_in_office
+            clr_country_flag = BEA_005_activation_failed
+            custom_effect_tooltip = BEA_005_appointed_tt
+            log = "[GetLogRoot]: BEA 005 adviser ACTIVATED"
+        }
+        else = {
+            set_country_flag = BEA_005_activation_failed
+            custom_effect_tooltip = BEA_005_activation_failed_tt
+            log = "[GetLogRoot]: BEA 005 adviser activation FAILED"
+        }
+        clr_country_flag = BEA_005_appointing
+    }
+    else = { set_country_flag = BEA_005_activation_failed custom_effect_tooltip = BEA_005_activation_failed_tt }
+}
+BEA_gxc_005_resign_effect = {
+    if = { limit = { has_character = BEA_beatrice_wong BEA_beatrice_wong = { is_hired_as_advisor = yes } } deactivate_advisor = BEA_beatrice_wong_advisor }
+    clr_country_flag = BEA_005_in_office
+    set_country_flag = BEA_005_resigned
+    clr_country_flag = BEA_005_crisis_pending
+    log = "[GetLogRoot]: BEA 005 left cabinet"
+}
+BEA_gxc_005_clamp_effect = {
+    clamp_variable = { var = BEA_wong_confidence_var min = 0 max = 100 }
+    clamp_variable = { var = BEA_chen_confidence_var min = 0 max = 100 }
+    clamp_variable = { var = BEA_military_distrust_var min = 0 max = 100 }
+    clamp_variable = { var = BEA_agrarian_trust_var min = 0 max = 100 }
+    clamp_variable = { var = BEA_peng_confidence_var min = 0 max = 100 }
+}
+# Weekly independent political clock; no need to click a decision or wait for the conference.
+BEA_gxc_005_tick_effect = {
+    BEA_gxc_005_initialise_effect = yes
+    if = {
+        limit = { has_country_flag = BEA_willing_to_serve NOT = { has_country_flag = BEA_005_cabinet_considered } NOT = { has_country_flag = BEA_005_cabinet_pending } }
+        set_country_flag = BEA_005_cabinet_pending
+        country_event = { id = bea_gxc.70 days = 1 }
+    }
+    if = {
+        limit = { BEA_gxc_opening_support_trigger = yes NOT = { has_country_flag = BEA_005_peng_meeting_seen } NOT = { has_country_flag = BEA_005_peng_meeting_pending } NOT = { has_country_flag = BEA_005_stock_peng_resolved } }
+        set_country_flag = BEA_005_peng_meeting_pending
+        country_event = { id = bea_gxc.71 days = 4 }
+    }
+    if = {
+        limit = { has_country_flag = BEA_005_in_office NOT = { has_country_flag = BEA_005_crisis_pending } NOT = { has_country_flag = BEA_005_review_cooldown } NOT = { has_country_flag = BEA_005_review_pending } }
+        if = {
+            limit = { OR = { check_variable = { BEA_wong_confidence_var < 20 } check_variable = { BEA_chen_confidence_var < 20 } } }
+            set_country_flag = BEA_005_crisis_pending
+            country_event = { id = bea_gxc.73 days = 1 }
+        }
+        else_if = {
+            limit = { OR = { AND = { has_country_flag = BEA_pledge_agrarian NOT = { has_country_flag = BEA_associations_recognised } } AND = { has_country_flag = BEA_pledge_labour NOT = { has_country_flag = BEA_labour_workplace_enforced } } } }
+            set_country_flag = BEA_005_review_pending
+            country_event = { id = bea_gxc.72 days = 1 }
+        }
+    }
 }

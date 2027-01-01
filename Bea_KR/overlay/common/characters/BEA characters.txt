@@ -8,8 +8,11 @@ characters = {
             idea_token = BEA_beatrice_wong_advisor
             desc = BEA_beatrice_wong_advisor_desc
             traits = { BEA_constitutional_reformer }
-            cost = 150
-            available = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_cabinet_offer_pending }
+            cost = 0
+            can_be_fired = no
+            # Allow activation only during the scripted appointment, not manual purchase.
+            visible = { ROOT = { OR = { has_country_flag = BEA_005_appointing has_country_flag = BEA_005_in_office } } }
+            available = { ROOT = { OR = { has_country_flag = BEA_005_appointing has_country_flag = BEA_005_in_office } } }
             ai_will_do = { factor = 0 }
         }
     }
