@@ -13,20 +13,38 @@ BEA_gxc_commitments_category = {
 			country_event = bea_gxc.6
 		}
 	}
-	BEA_gxc_execute_employment = {
-		icon = GFX_decision_electrify
-		allowed = { tag = GXC }
-		visible = {
-			has_country_flag = BEA_employment_financed
-			NOT = { has_country_flag = BEA_employment_implemented }
-			OR = { GXC_is_phase_1_trigger = yes china_is_aligned_with_federalists = yes }
-		}
-		available = { has_active_mission = GXC_industrial_stabilisation_mission_timer }
-		cost = 0
-		fire_only_once = yes
-		ai_will_do = { factor = 0 }
-		complete_effect = { BEA_gxc_execute_employment_effect = yes }
-	}
+    BEA_gxc_execute_employment = {
+        icon = GFX_decision_electrify
+        allowed = { tag = GXC }
+        visible = { BEA_005b_finance_scope = yes has_country_flag = BEA_employment_financed NOT = { has_country_flag = BEA_employment_implemented } NOT = { has_country_flag = BEA_005b_works_running } NOT = { has_country_flag = BEA_005b_works_drawn }  }
+        available = { 592 = { is_owned_and_controlled_by = ROOT } num_of_civilian_factories_available_for_projects > 0 }
+        cost = 0
+        days_remove = 90
+        modifier = { civilian_factory_use = 1 }
+        fire_only_once = yes
+        cancel_if_not_visible = no
+        cancel_trigger = { OR = { BEA_005b_finance_scope = no NOT = { 592 = { is_owned_and_controlled_by = ROOT } } } }
+        complete_effect = { clr_country_flag = BEA_005b_works_full BEA_005b_draw_domestic_effect = yes custom_effect_tooltip = BEA_005b_limited_tt }
+        remove_effect = { BEA_005b_finish_works_effect = yes }
+        cancel_effect = { BEA_005b_cancel_works_effect = yes }
+        ai_will_do = { factor = 0 }
+    }
+    BEA_005b_full_works = {
+        icon = GFX_decision_electrify
+        allowed = { tag = GXC }
+        visible = { BEA_005b_finance_scope = yes has_country_flag = BEA_employment_financed NOT = { has_country_flag = BEA_employment_implemented } NOT = { has_country_flag = BEA_005b_works_running } NOT = { has_country_flag = BEA_005b_works_drawn } has_country_flag = BEA_loan_full }
+        available = { 592 = { is_owned_and_controlled_by = ROOT } num_of_civilian_factories_available_for_projects > 1 }
+        cost = 0
+        days_remove = 120
+        modifier = { civilian_factory_use = 2 }
+        fire_only_once = yes
+        cancel_if_not_visible = no
+        cancel_trigger = { OR = { BEA_005b_finance_scope = no NOT = { 592 = { is_owned_and_controlled_by = ROOT } } } }
+        complete_effect = { set_country_flag = BEA_005b_works_full BEA_005b_draw_domestic_effect = yes custom_effect_tooltip = BEA_005b_full_tt }
+        remove_effect = { BEA_005b_finish_works_effect = yes }
+        cancel_effect = { BEA_005b_cancel_works_effect = yes }
+        ai_will_do = { factor = 0 }
+    }
 	BEA_gxc_recognise_associations = {
 		icon = GFX_decision_generic_agriculture
 		allowed = { tag = GXC }
@@ -54,8 +72,8 @@ BEA_gxc_commitments_category = {
 	BEA_gxc_labour_guarantees = {
 		icon = GFX_decision_government
 		allowed = { tag = GXC }
-		visible = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_pledge_labour NOT = { has_country_flag = BEA_labour_workplace_enforced } }
-		available = { has_completed_focus = GXC_mobilise_the_guangzhou_syndicates has_country_flag = BEA_coal_protest_resolved has_country_flag = BEA_bargaining_debated }
+		visible = { BEA_gxc_provincial_programme_trigger = yes OR = { has_country_flag = BEA_pledge_labour has_country_flag = BEA_005_in_office } NOT = { has_country_flag = BEA_independent_union_policy } }
+		available = { always = yes }
 		cost = 15
 		days_re_enable = 60
 		fire_only_once = no
@@ -180,5 +198,95 @@ BEA_gxc_commitments_category = {
         days_re_enable = 1
         ai_will_do = { factor = 0 }
         complete_effect = { BEA_gxc_005_appoint_effect = yes }
+    }
+
+    BEA_005b_resume_works = {
+        icon = GFX_decision_electrify
+        allowed = { tag = GXC }
+        visible = { BEA_005b_finance_scope = yes has_country_flag = BEA_005b_works_interrupted NOT = { has_country_flag = BEA_005b_works_full } NOT = { has_country_flag = BEA_employment_implemented } }
+        available = { 592 = { is_owned_and_controlled_by = ROOT } num_of_civilian_factories_available_for_projects > 0 }
+        cost = 0
+        days_remove = 90
+        modifier = { civilian_factory_use = 1 }
+        fire_only_once = no
+        cancel_if_not_visible = no
+        cancel_trigger = { OR = { BEA_005b_finance_scope = no NOT = { 592 = { is_owned_and_controlled_by = ROOT } } } }
+        complete_effect = { clr_country_flag = BEA_005b_works_interrupted BEA_005b_draw_domestic_effect = yes }
+        remove_effect = { BEA_005b_finish_works_effect = yes }
+        cancel_effect = { BEA_005b_cancel_works_effect = yes }
+        ai_will_do = { factor = 0 }
+    }
+    BEA_005b_resume_full_works = {
+        icon = GFX_decision_electrify
+        allowed = { tag = GXC }
+        visible = { BEA_005b_finance_scope = yes has_country_flag = BEA_005b_works_interrupted has_country_flag = BEA_005b_works_full NOT = { has_country_flag = BEA_employment_implemented } }
+        available = { 592 = { is_owned_and_controlled_by = ROOT } num_of_civilian_factories_available_for_projects > 1 }
+        cost = 0
+        days_remove = 120
+        modifier = { civilian_factory_use = 2 }
+        fire_only_once = no
+        cancel_if_not_visible = no
+        cancel_trigger = { OR = { BEA_005b_finance_scope = no NOT = { 592 = { is_owned_and_controlled_by = ROOT } } } }
+        complete_effect = { clr_country_flag = BEA_005b_works_interrupted BEA_005b_draw_domestic_effect = yes }
+        remove_effect = { BEA_005b_finish_works_effect = yes }
+        cancel_effect = { BEA_005b_cancel_works_effect = yes }
+        ai_will_do = { factor = 0 }
+    }
+    BEA_005b_repay_debt = {
+        icon = GFX_decision_generic_agreement
+        allowed = { tag = GXC }
+        visible = { BEA_005b_debt_scope = yes }
+        available = { num_of_civilian_factories_available_for_projects > 0 }
+        cost = 0
+        days_remove = 45
+        modifier = { civilian_factory_use = 1 }
+        fire_only_once = no
+        days_re_enable = 7
+        cancel_if_not_visible = no
+        cancel_trigger = { BEA_005b_debt_scope = no }
+        complete_effect = { set_country_flag = BEA_005b_repayment_running }
+        remove_effect = { clr_country_flag = BEA_005b_repayment_running if = { limit = { BEA_005b_debt_scope = yes } BEA_005b_repay_one_effect = yes } }
+        cancel_effect = { clr_country_flag = BEA_005b_repayment_running }
+        ai_will_do = { factor = 0 }
+    }
+    BEA_005b_workplace_project = {
+        icon = GFX_decision_government
+        allowed = { tag = GXC }
+        visible = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_independent_union_policy NOT = { has_country_flag = BEA_labour_workplace_enforced } }
+        available = { num_of_civilian_factories_available_for_projects > 0 }
+        cost = 10
+        days_remove = 45
+        modifier = { civilian_factory_use = 1 }
+        fire_only_once = no
+        cancel_if_not_visible = no
+        cancel_trigger = { OR = { BEA_gxc_provincial_programme_trigger = no NOT = { has_country_flag = BEA_independent_union_policy } } }
+        remove_effect = { if = { limit = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_independent_union_policy } set_country_flag = BEA_labour_workplace_enforced add_to_variable = { BEA_labour_trust_var = 10 } clamp_variable = { var = BEA_labour_trust_var min = 0 max = 100 } custom_effect_tooltip = BEA_005b_hearings_tt } }
+        ai_will_do = { factor = 0 }
+    }
+    BEA_005b_hk_negotiate = {
+        icon = GFX_decision_generic_agreement
+        allowed = { tag = GXC }
+        visible = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_005_in_office has_completed_focus = GXC_promote_pearl_river_trade NOT = { has_country_flag = BEA_005b_hk_terms } }
+        available = { BEA_005b_hk_access = yes check_variable = { BEA_arrears_var < 1 } check_variable = { BEA_public_debt_var < 7 } }
+        cost = 10
+        days_re_enable = 90
+        fire_only_once = no
+        complete_effect = { country_event = bea_gxc.83 }
+        ai_will_do = { factor = 0 }
+    }
+    BEA_005b_hk_project = {
+        icon = GFX_decision_electrify
+        allowed = { tag = GXC }
+        visible = { BEA_005b_finance_scope = yes has_country_flag = BEA_005b_hk_terms NOT = { has_country_flag = BEA_005b_hk_done } }
+        available = { BEA_005b_hk_access = yes OR = { has_country_flag = BEA_005b_hk_drawn AND = { check_variable = { BEA_arrears_var < 1 } check_variable = { BEA_public_debt_var < 7 } } } num_of_civilian_factories_available_for_projects > 0 }
+        cost = 10
+        days_remove = 120
+        modifier = { civilian_factory_use = 1 }
+        fire_only_once = no
+        cancel_if_not_visible = no
+        cancel_trigger = { OR = { BEA_005b_finance_scope = no BEA_005b_hk_access = no } }
+        complete_effect = { if = { limit = { NOT = { has_country_flag = BEA_005b_hk_drawn } } set_country_flag = BEA_005b_hk_drawn add_to_variable = { BEA_public_debt_var = 2 } set_country_flag = { flag = BEA_005b_debt_grace days = 90 } BEA_005b_refresh_debt_effect = yes } custom_effect_tooltip = BEA_005b_hk_draw_tt }
+        remove_effect = { if = { limit = { BEA_005b_hk_access = yes BEA_005b_finance_scope = yes NOT = { has_country_flag = BEA_005b_hk_done } } set_country_flag = BEA_005b_hk_done 592 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } country_event = { id = bea_gxc.84 days = 1 } } }
+        ai_will_do = { factor = 0 }
     }
 }

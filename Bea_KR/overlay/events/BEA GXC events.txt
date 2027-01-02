@@ -153,15 +153,15 @@ country_event = {
 		name = bea_gxc.30.a
 		trigger = { NOT = { command_power < 10 } }
 		add_command_power = -10
-		add_political_power = -15
-		add_to_variable = { BEA_employment_outlay_var = 15 }
+		add_political_power = -5
+		add_to_variable = { BEA_employment_outlay_var = 5 }
 		set_country_flag = BEA_army_public_works
 		country_event = { id = bea_gxc.31 days = 2 }
 	}
 	option = {
 		name = bea_gxc.30.b
-		add_political_power = -30
-		add_to_variable = { BEA_employment_outlay_var = 30 }
+		add_political_power = -10
+		add_to_variable = { BEA_employment_outlay_var = 10 }
 		set_country_flag = BEA_municipal_public_works
 		country_event = { id = bea_gxc.31 days = 2 }
 	}
@@ -176,18 +176,18 @@ country_event = {
 	trigger = { tag = GXC has_country_flag = BEA_pledge_employment OR = { GXC_is_phase_1_trigger = yes china_is_aligned_with_federalists = yes } }
 	option = {
 		name = bea_gxc.31.a
-		add_political_power = -90
-		add_to_variable = { BEA_employment_outlay_var = 90 }
+		add_political_power = -15
+		add_to_variable = { BEA_employment_outlay_var = 15 }
 		set_country_flag = BEA_loan_full
-		set_variable = { BEA_credit_commitment_var = 90 }
+		set_variable = { BEA_credit_commitment_var = 15 }
 		country_event = { id = bea_gxc.32 days = 2 }
 	}
 	option = {
 		name = bea_gxc.31.b
-		add_political_power = -45
-		add_to_variable = { BEA_employment_outlay_var = 45 }
+		add_political_power = -10
+		add_to_variable = { BEA_employment_outlay_var = 10 }
 		set_country_flag = BEA_loan_limited
-		set_variable = { BEA_credit_commitment_var = 45 }
+		set_variable = { BEA_credit_commitment_var = 10 }
 		country_event = { id = bea_gxc.32 days = 2 }
 	}
 }
@@ -201,8 +201,8 @@ country_event = {
 	trigger = { tag = GXC has_country_flag = BEA_pledge_employment OR = { GXC_is_phase_1_trigger = yes china_is_aligned_with_federalists = yes } }
 	option = {
 		name = bea_gxc.32.a
-		add_political_power = -15
-		add_to_variable = { BEA_employment_outlay_var = 15 }
+		add_political_power = -5
+		add_to_variable = { BEA_employment_outlay_var = 5 }
 		set_country_flag = BEA_merchant_employment_pact
 		set_country_flag = BEA_employment_financed
 		add_to_variable = { BEA_influence_var = 5 } clamp_variable = { var = BEA_influence_var min = 0 max = 100 }
@@ -222,7 +222,7 @@ country_event = {
 	picture = GFX_report_event_GXC_guangzhou_government_building
 	is_triggered_only = yes
 	fire_only_once = yes
-	trigger = { has_country_flag = BEA_employment_implemented }
+	trigger = { BEA_005b_finance_scope = yes has_country_flag = BEA_005b_works_completed NOT = { has_country_flag = BEA_employment_recovery_observed } }
 	option = {
 		name = bea_gxc.34.a
 		set_country_flag = BEA_employment_recovery_observed
@@ -234,7 +234,7 @@ country_event = {
 		}
 		else_if = {
 			limit = { china_is_aligned_with_federalists = yes }
-			GXC_DSP_medium_effect = yes
+			GXC_DSP_small_effect = yes
 			if = {
 				limit = { has_country_flag = BEA_merchant_employment_pact }
 				GXC_CMC_small_effect = yes
@@ -326,7 +326,7 @@ country_event = {
 	desc = bea_gxc.43.d
 	picture = GFX_report_event_GXC_guangzhou_government_building
 	is_triggered_only = yes
-	trigger = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_pledge_labour NOT = { has_country_flag = BEA_labour_workplace_enforced } }
+	trigger = { BEA_gxc_provincial_programme_trigger = yes OR = { has_country_flag = BEA_pledge_labour has_country_flag = BEA_005_in_office } NOT = { has_country_flag = BEA_independent_union_policy } }
 	option = {
 		name = bea_gxc.43.a
 		if = {
@@ -334,13 +334,16 @@ country_event = {
 			add_political_power = -15
 			custom_effect_tooltip = BEA_merchant_cost_tt
 		}
-		set_country_flag = BEA_labour_workplace_enforced
-		add_to_variable = { BEA_labour_trust_var = 10 } clamp_variable = { var = BEA_labour_trust_var min = 0 max = 100 }
+		set_country_flag = BEA_independent_union_policy
+        set_country_flag = BEA_pledge_labour
+        set_country_flag = BEA_labour_guarantees_enacted
+		add_to_variable = { BEA_labour_trust_var = 5 } clamp_variable = { var = BEA_labour_trust_var min = 0 max = 100 }
 		add_to_variable = { BEA_influence_var = 5 } clamp_variable = { var = BEA_influence_var min = 0 max = 100 }
 		add_stability = -0.02
 		GXC_DSP_small_effect = yes
 		UPC_add_enthusiasm_small_effect = yes
-		custom_effect_tooltip = BEA_labour_enacted_tt
+		custom_effect_tooltip = BEA_005b_union_law_tt
+        if = { limit = { has_country_flag = BEA_coal_protest_repressed } add_to_variable = { BEA_merchant_obstruction_var = 5 } clamp_variable = { var = BEA_merchant_obstruction_var min = 0 max = 100 } custom_effect_tooltip = BEA_005b_past_repression_tt }
 		add_to_variable = { BEA_merchant_obstruction_var = 10 } clamp_variable = { var = BEA_merchant_obstruction_var min = 0 max = 100 }
 	}
 	option = {
@@ -788,4 +791,75 @@ country_event = {
     is_triggered_only = yes
     trigger = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_005_crisis_pending has_country_flag = BEA_005_in_office }
     option = { name = bea_gxc.73.a BEA_gxc_005_resign_effect = yes UPC_sub_enthusiasm_small_effect = yes }
+}
+
+# Financial reviews and external capital: substantive outcomes, not automatic PP rewards.
+country_event = {
+    id = bea_gxc.80
+    title = bea_gxc.80.t
+    desc = bea_gxc.80.d
+    picture = GFX_report_event_GXC_guangzhou_government_building
+    is_triggered_only = yes
+    immediate = { clr_country_flag = BEA_005b_debt_review_pending }
+    option = { name = bea_gxc.80.a custom_effect_tooltip = BEA_005b_arrears_tt }
+}
+country_event = {
+    id = bea_gxc.81
+    title = bea_gxc.81.t
+    desc = bea_gxc.81.d
+    picture = GFX_report_event_GXC_guangzhou_government_building
+    is_triggered_only = yes
+    trigger = { BEA_gxc_provincial_programme_trigger = yes }
+    option = {
+        name = bea_gxc.81.a
+        add_political_power = -15
+        add_to_variable = { BEA_merchant_obstruction_var = -10 }
+        add_to_variable = { BEA_agrarian_trust_var = 5 }
+        add_to_variable = { BEA_wong_confidence_var = 5 }
+        clamp_variable = { var = BEA_merchant_obstruction_var min = 0 max = 100 }
+        BEA_gxc_005_clamp_effect = yes
+        set_country_flag = BEA_005b_tax_rationalised
+        BEA_005b_repay_one_effect = yes
+        custom_effect_tooltip = BEA_005b_tax_tt
+    }
+    option = { name = bea_gxc.81.b add_to_variable = { BEA_wong_confidence_var = -5 } BEA_gxc_005_clamp_effect = yes }
+}
+country_event = {
+    id = bea_gxc.82
+    title = bea_gxc.82.t
+    desc = bea_gxc.82.d
+    picture = GFX_report_event_GXC_chen_jiongming_2
+    is_triggered_only = yes
+    trigger = { BEA_gxc_provincial_programme_trigger = yes }
+    option = {
+        name = bea_gxc.82.a
+        trigger = { has_war = no command_power > 9 }
+        add_command_power = -10
+        add_war_support = -0.03
+        add_to_variable = { BEA_military_distrust_var = 10 }
+        add_to_variable = { BEA_wong_confidence_var = 5 }
+        BEA_gxc_005_clamp_effect = yes
+        set_country_flag = BEA_005b_civilian_budget
+        BEA_005b_repay_one_effect = yes
+        custom_effect_tooltip = BEA_005b_military_tt
+    }
+    option = { name = bea_gxc.82.b add_to_variable = { BEA_military_distrust_var = -5 } BEA_gxc_005_clamp_effect = yes }
+}
+country_event = {
+    id = bea_gxc.83
+    title = bea_gxc.83.t
+    desc = bea_gxc.83.d
+    picture = GFX_report_event_GXC_guangzhou_government_building
+    is_triggered_only = yes
+    trigger = { BEA_005b_hk_access = yes BEA_gxc_provincial_programme_trigger = yes }
+    option = { name = bea_gxc.83.a set_country_flag = BEA_005b_hk_terms custom_effect_tooltip = BEA_005b_hk_terms_tt }
+    option = { name = bea_gxc.83.b }
+}
+country_event = {
+    id = bea_gxc.84
+    title = bea_gxc.84.t
+    desc = bea_gxc.84.d
+    picture = GFX_report_event_GXC_guangzhou_government_building
+    is_triggered_only = yes
+    option = { name = bea_gxc.84.a add_to_variable = { BEA_influence_var = 5 } clamp_variable = { var = BEA_influence_var min = 0 max = 100 } }
 }

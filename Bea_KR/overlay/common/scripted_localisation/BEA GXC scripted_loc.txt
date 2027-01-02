@@ -8,6 +8,7 @@ defined_text = {
 
 defined_text = {
 	name = BEA_GetLabourStatus
+    text = { trigger = { has_country_flag = BEA_independent_union_policy has_country_flag = BEA_labour_workplace_enforced } localization_key = BEA_005b_status_both }
 	text = { trigger = { has_country_flag = BEA_independent_union_policy } localization_key = BEA_status_legislated }
 	text = { trigger = { has_country_flag = BEA_labour_workplace_enforced } localization_key = BEA_status_workplace }
 	text = { trigger = { has_country_flag = BEA_pledge_labour } localization_key = BEA_status_pending }
@@ -16,6 +17,9 @@ defined_text = {
 
 defined_text = {
 	name = BEA_GetEmploymentStatus
+    text = { trigger = { has_country_flag = BEA_005b_works_running } localization_key = BEA_005b_status_working }
+    text = { trigger = { has_country_flag = BEA_005b_works_interrupted } localization_key = BEA_005b_status_interrupted }
+    text = { trigger = { has_country_flag = BEA_005b_legacy_works } localization_key = BEA_005b_status_legacy }
 	text = { trigger = { has_country_flag = BEA_employment_recovery_observed } localization_key = BEA_status_recovery }
 	text = { trigger = { has_country_flag = BEA_employment_implemented } localization_key = BEA_status_implemented }
 	text = { trigger = { has_country_flag = BEA_employment_financed } localization_key = BEA_status_financed }

@@ -6,7 +6,8 @@ BEA_gxc_commitments_category = {
 		has_country_flag = BEA_gxc_story_enabled
 		OR = {
 			GXC_is_phase_1_trigger = yes
-			AND = { OR = { GXC_is_phase_2_trigger = yes GXC_is_phase_3_trigger = yes } china_is_aligned_with_federalists = yes }
+			AND = { china_is_aligned_with_federalists = yes OR = { GXC_is_phase_2_trigger = yes GXC_is_phase_3_trigger = yes } }
+            BEA_005b_debt_scope = yes
 		}
 	}
 	visible_when_empty = yes

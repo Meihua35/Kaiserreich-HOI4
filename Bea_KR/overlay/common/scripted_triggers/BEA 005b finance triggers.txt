@@ -1,0 +1,26 @@
+# GXC only; provincial programme, plus opening after a financing commitment.
+BEA_005b_finance_scope = {
+    tag = GXC
+    is_ai = no
+    has_country_flag = BEA_gxc_story_enabled
+    OR = {
+        AND = { GXC_is_phase_1_trigger = yes NOT = { has_country_flag = GXC_introminigame_choose_KMT_side_flag } NOT = { has_country_flag = GXC_introminigame_choose_NPA_side_flag } }
+        AND = { GXC_is_phase_1_trigger = no china_is_aligned_with_federalists = yes }
+    }
+}
+BEA_005b_hk_access = {
+    custom_override_tooltip = {
+        tooltip = BEA_005b_hk_access_tt
+        country_exists = LEC
+        NOT = { has_war_with = LEC }
+        326 = { is_owned_and_controlled_by = LEC }
+        592 = { is_owned_and_controlled_by = ROOT }
+    }
+}
+
+BEA_005b_debt_scope = {
+    tag = GXC
+    is_ai = no
+    has_country_flag = BEA_gxc_story_enabled
+    check_variable = { BEA_public_debt_var > 0 }
+}

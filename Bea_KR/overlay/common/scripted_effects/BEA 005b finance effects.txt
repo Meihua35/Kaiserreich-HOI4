@@ -1,0 +1,114 @@
+# All effects country-scoped. Abstract financing units, not PP or yuan.
+BEA_005b_refresh_debt_effect = {
+    clamp_variable = { var = BEA_public_debt_var min = 0 max = 100 }
+    clamp_variable = { var = BEA_family_exposure_var min = 0 max = 100 }
+    clamp_variable = { var = BEA_arrears_var min = 0 max = 3 }
+    if = { limit = { check_variable = { BEA_public_debt_var > 6 } NOT = { has_idea = BEA_debt_heavy } } remove_ideas = { BEA_debt_light BEA_debt_medium } add_ideas = BEA_debt_heavy }
+    else_if = { limit = { check_variable = { BEA_public_debt_var > 3 } check_variable = { BEA_public_debt_var < 7 } NOT = { has_idea = BEA_debt_medium } } remove_ideas = { BEA_debt_light BEA_debt_heavy } add_ideas = BEA_debt_medium }
+    else_if = { limit = { check_variable = { BEA_public_debt_var > 0 } check_variable = { BEA_public_debt_var < 4 } NOT = { has_idea = BEA_debt_light } } remove_ideas = { BEA_debt_medium BEA_debt_heavy } add_ideas = BEA_debt_light }
+    else_if = { limit = { check_variable = { BEA_public_debt_var < 1 } } remove_ideas = { BEA_debt_light BEA_debt_medium BEA_debt_heavy } set_variable = { BEA_family_exposure_var = 0 } set_variable = { BEA_arrears_var = 0 } }
+    if = { limit = { check_variable = { BEA_arrears_var > 0 } NOT = { has_idea = BEA_debt_arrears } } add_ideas = BEA_debt_arrears }
+    else_if = { limit = { check_variable = { BEA_arrears_var < 1 } has_idea = BEA_debt_arrears } remove_ideas = BEA_debt_arrears }
+}
+BEA_005b_init_effect = {
+    if = {
+        limit = { NOT = { has_country_flag = BEA_005b_initialised } }
+        set_country_flag = BEA_005b_initialised
+        set_variable = { BEA_public_debt_var = 0 }
+        set_variable = { BEA_family_exposure_var = 0 }
+        set_variable = { BEA_arrears_var = 0 }
+        # Legacy one-click stimulus already delivered the timer benefit. Do not repeat it.
+        if = {
+            limit = { has_country_flag = BEA_employment_implemented }
+            set_country_flag = BEA_005b_legacy_works
+            if = { limit = { has_country_flag = BEA_loan_full } set_variable = { BEA_public_debt_var = 6 } }
+            else = { set_variable = { BEA_public_debt_var = 3 } }
+            set_variable = { BEA_family_exposure_var = BEA_public_debt_var }
+            set_country_flag = { flag = BEA_005b_debt_grace days = 90 value = 1 }
+            log = "[GetLogRoot]: BEA 005b legacy employment reconciled; no repeat recovery or PP charge"
+        }
+        BEA_005b_refresh_debt_effect = yes
+    }
+}
+BEA_005b_draw_domestic_effect = {
+    BEA_005b_init_effect = yes
+    if = {
+        limit = { NOT = { has_country_flag = BEA_005b_works_drawn } }
+        set_country_flag = BEA_005b_works_drawn
+        if = { limit = { has_country_flag = BEA_005b_works_full } add_to_variable = { BEA_public_debt_var = 6 } add_to_variable = { BEA_family_exposure_var = 6 } }
+        else = { add_to_variable = { BEA_public_debt_var = 3 } add_to_variable = { BEA_family_exposure_var = 3 } }
+        set_country_flag = { flag = BEA_005b_debt_grace days = 90 value = 1 }
+        BEA_005b_refresh_debt_effect = yes
+    }
+    set_country_flag = BEA_005b_works_running
+    BEA_005b_credit_recovery_effect = yes
+    log = "[GetLogRoot]: BEA 005b paid works started"
+}
+BEA_005b_credit_recovery_effect = {
+    # Starting/completion credits are distinct and once only. A late mission may still receive them.
+    if = {
+        limit = { has_country_flag = BEA_005b_works_drawn NOT = { has_country_flag = BEA_005b_works_interrupted } NOT = { has_country_flag = BEA_005b_start_credit } has_active_mission = GXC_industrial_stabilisation_mission_timer }
+        set_country_flag = BEA_005b_start_credit
+        if = { limit = { has_country_flag = BEA_005b_works_full } add_days_mission_timeout = { mission = GXC_industrial_stabilisation_mission_timer days = -120 } }
+        else = { add_days_mission_timeout = { mission = GXC_industrial_stabilisation_mission_timer days = -75 } }
+        if = { limit = { has_country_flag = BEA_merchant_employment_pact has_active_mission = GXC_industrial_stabilisation_mission_timer } add_days_mission_timeout = { mission = GXC_industrial_stabilisation_mission_timer days = -20 } }
+    }
+    if = {
+        limit = { has_country_flag = BEA_005b_works_completed NOT = { has_country_flag = BEA_005b_finish_credit } has_active_mission = GXC_industrial_stabilisation_mission_timer }
+        set_country_flag = BEA_005b_finish_credit
+        if = { limit = { has_country_flag = BEA_005b_works_full } add_days_mission_timeout = { mission = GXC_industrial_stabilisation_mission_timer days = -120 } }
+        else = { add_days_mission_timeout = { mission = GXC_industrial_stabilisation_mission_timer days = -75 } }
+        if = { limit = { has_country_flag = BEA_merchant_employment_pact has_active_mission = GXC_industrial_stabilisation_mission_timer } add_days_mission_timeout = { mission = GXC_industrial_stabilisation_mission_timer days = -25 } }
+    }
+    if = { limit = { has_country_flag = BEA_005b_works_completed NOT = { has_country_flag = BEA_005b_rural_credit } has_active_mission = GXC_agricultural_stabilisation_mission_timer } set_country_flag = BEA_005b_rural_credit add_days_mission_timeout = { mission = GXC_agricultural_stabilisation_mission_timer days = -60 } }
+}
+BEA_005b_finish_works_effect = {
+    if = {
+        limit = { has_country_flag = BEA_005b_works_running BEA_005b_finance_scope = yes 592 = { is_owned_and_controlled_by = ROOT } }
+        clr_country_flag = BEA_005b_works_running
+        clr_country_flag = BEA_005b_works_interrupted
+        set_country_flag = BEA_005b_works_completed
+        set_country_flag = BEA_employment_implemented
+        BEA_005b_credit_recovery_effect = yes
+        country_event = { id = bea_gxc.34 days = 1 }
+        log = "[GetLogRoot]: BEA 005b paid works finished"
+    }
+}
+BEA_005b_cancel_works_effect = {
+    clr_country_flag = BEA_005b_works_running
+    set_country_flag = BEA_005b_works_interrupted
+    log = "[GetLogRoot]: BEA 005b works interrupted, drawn debt retained"
+}
+BEA_005b_repay_one_effect = {
+    if = {
+        limit = { check_variable = { BEA_public_debt_var > 0 } }
+        add_to_variable = { BEA_public_debt_var = -1 }
+        if = { limit = { check_variable = { BEA_family_exposure_var > 0 } } add_to_variable = { BEA_family_exposure_var = -1 } }
+        if = { limit = { check_variable = { BEA_arrears_var > 0 } } add_to_variable = { BEA_arrears_var = -1 } }
+        set_country_flag = BEA_005b_service_recorded
+        custom_effect_tooltip = BEA_005b_repaid_tt
+        BEA_005b_refresh_debt_effect = yes
+        log = "[GetLogRoot]: BEA 005b principal repaid"
+    }
+}
+BEA_005b_tick_effect = {
+    BEA_005b_init_effect = yes
+    if = { limit = { BEA_005b_finance_scope = yes } BEA_005b_credit_recovery_effect = yes }
+    if = {
+        limit = { check_variable = { BEA_public_debt_var > 0 } NOT = { has_country_flag = BEA_005b_debt_grace } NOT = { has_country_flag = BEA_005b_repayment_running } NOT = { has_country_flag = BEA_005b_works_running } NOT = { has_country_flag = BEA_005b_debt_review_pending } }
+        set_country_flag = { flag = BEA_005b_debt_grace days = 90 value = 1 }
+        if = { limit = { NOT = { has_country_flag = BEA_005b_service_recorded } } add_to_variable = { BEA_arrears_var = 1 } set_country_flag = BEA_005b_debt_review_pending country_event = { id = bea_gxc.80 days = 1 } }
+        clr_country_flag = BEA_005b_service_recorded
+        BEA_005b_refresh_debt_effect = yes
+    }
+    if = {
+        limit = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_005_in_office has_completed_focus = GXC_simplify_tax_and_duties NOT = { has_country_flag = BEA_005b_tax_reviewed } }
+        set_country_flag = BEA_005b_tax_reviewed
+        country_event = { id = bea_gxc.81 days = 35 }
+    }
+    if = {
+        limit = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_005_in_office has_completed_focus = GXC_rein_in_expenditures NOT = { has_country_flag = BEA_005b_military_reviewed } }
+        set_country_flag = BEA_005b_military_reviewed
+        country_event = { id = bea_gxc.82 days = 21 }
+    }
+}

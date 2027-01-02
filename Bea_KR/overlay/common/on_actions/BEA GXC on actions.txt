@@ -2,6 +2,7 @@ on_actions = {
     on_weekly_GXC = {
         effect = {
             if = { limit = { BEA_gxc_provincial_programme_trigger = yes } BEA_gxc_005_tick_effect = yes }
+            if = { limit = { OR = { BEA_005b_finance_scope = yes BEA_005b_debt_scope = yes } } BEA_005b_tick_effect = yes }
         }
     }
 }
