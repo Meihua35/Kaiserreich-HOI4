@@ -5391,7 +5391,7 @@ country_event = { #Dealing with the Dealing with the King of Peasants
 				}
 			}
 		}
-		add_political_power = 25
+		add_political_power = -25
 		if = {
 			limit = {
 				china_is_aligned_with_kmt = yes

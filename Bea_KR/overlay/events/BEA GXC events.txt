@@ -136,7 +136,7 @@ country_event = {
 			log = "[GetLogRoot]: BEA Shaoguan background contact applied"
 		}
 		else = {
-			add_political_power = -25
+			add_political_power = 25
 			custom_effect_tooltip = BEA_contact_refund_tt
 		}
 	}
