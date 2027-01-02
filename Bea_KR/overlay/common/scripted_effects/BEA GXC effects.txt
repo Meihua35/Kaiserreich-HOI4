@@ -76,18 +76,11 @@ BEA_gxc_initialise_004_effect = {
     }
 }
 BEA_gxc_recruit_wong_effect = {
-    if = {
-        limit = { NOT = { has_character = BEA_beatrice_wong } }
-        # Compatibility fallback only; a new game uses country history.
-        if = {
-            limit = { NOT = { has_country_flag = BEA_005_runtime_recruit_attempted } }
-            set_country_flag = BEA_005_runtime_recruit_attempted
-            recruit_character = BEA_beatrice_wong
-            log = "[GetLogRoot]: BEA 005 attempted old-save registration"
-        }
+    # Character is registered in GXC history at game start. Older saves may lack it.
+    hidden_effect = {
+        if = { limit = { has_character = BEA_beatrice_wong } log = "[GetLogRoot]: BEA 005 character registered" }
+        else = { log = "[GetLogRoot]: BEA 005 character registration FAILED (fresh 005a start required)" }
     }
-    if = { limit = { has_character = BEA_beatrice_wong } log = "[GetLogRoot]: BEA 005 character registered" }
-    else = { log = "[GetLogRoot]: BEA 005 character registration FAILED" }
 }
 
 # v0.0.5a — political foundations. All country-scoped.
@@ -124,27 +117,33 @@ BEA_gxc_005_initialise_effect = {
     }
 }
 BEA_gxc_005_appoint_effect = {
-    BEA_gxc_recruit_wong_effect = yes
-    if = {
-        limit = { has_character = BEA_beatrice_wong }
-        set_country_flag = BEA_005_appointing
-        activate_advisor = BEA_beatrice_wong_advisor
+    custom_effect_tooltip = BEA_005_appointment_attempt_tt
+    hidden_effect = {
+        BEA_gxc_recruit_wong_effect = yes
         if = {
-            limit = { BEA_beatrice_wong = { is_hired_as_advisor = yes } }
-            set_country_flag = BEA_005_in_office
-            clr_country_flag = BEA_005_activation_failed
-            custom_effect_tooltip = BEA_005_appointed_tt
-            log = "[GetLogRoot]: BEA 005 adviser ACTIVATED"
+            limit = { has_character = BEA_beatrice_wong }
+            set_country_flag = BEA_005_appointing
+            activate_advisor = BEA_beatrice_wong_advisor
+            if = {
+                limit = { BEA_beatrice_wong = { is_hired_as_advisor = yes } }
+                set_country_flag = BEA_005_in_office
+                clr_country_flag = BEA_005_activation_failed
+                log = "[GetLogRoot]: BEA 005 adviser ACTIVATED"
+            }
+            else = {
+                clr_country_flag = BEA_005_in_office
+                set_country_flag = BEA_005_activation_failed
+                log = "[GetLogRoot]: BEA 005 adviser activation FAILED"
+            }
+            clr_country_flag = BEA_005_appointing
         }
         else = {
+            clr_country_flag = BEA_005_in_office
             set_country_flag = BEA_005_activation_failed
-            custom_effect_tooltip = BEA_005_activation_failed_tt
-            log = "[GetLogRoot]: BEA 005 adviser activation FAILED"
         }
-        clr_country_flag = BEA_005_appointing
     }
-    else = { set_country_flag = BEA_005_activation_failed custom_effect_tooltip = BEA_005_activation_failed_tt }
 }
+
 BEA_gxc_005_resign_effect = {
     if = { limit = { has_character = BEA_beatrice_wong BEA_beatrice_wong = { is_hired_as_advisor = yes } } deactivate_advisor = BEA_beatrice_wong_advisor }
     clr_country_flag = BEA_005_in_office
