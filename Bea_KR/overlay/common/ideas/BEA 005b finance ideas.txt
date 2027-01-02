@@ -4,25 +4,31 @@ ideas = {
             picture = generic_coins
             allowed = { always = no }
             removal_cost = -1
-            modifier = { consumer_goods_factor = 0.03 }
+            modifier = { consumer_goods_factor = 0.08 }
         }
         BEA_debt_medium = {
             picture = generic_coins
             allowed = { always = no }
             removal_cost = -1
-            modifier = { consumer_goods_factor = 0.06 }
+            modifier = { consumer_goods_factor = 0.15 }
         }
         BEA_debt_heavy = {
             picture = generic_coins
             allowed = { always = no }
             removal_cost = -1
-            modifier = { consumer_goods_factor = 0.10 }
+            modifier = { consumer_goods_factor = 0.20 }
         }
         BEA_debt_arrears = {
             picture = generic_coins
             allowed = { always = no }
             removal_cost = -1
-            modifier = { consumer_goods_factor = 0.05 }
+            modifier = { consumer_goods_factor = 0.08 }
+        }
+        BEA_005b_tax_admin = {
+            picture = generic_coins
+            allowed = { always = no }
+            removal_cost = -1
+            modifier = { political_power_gain = 0.10 }
         }
     }
 }

@@ -105,7 +105,7 @@ BEA_gxc_commitments_category = {
         icon = GFX_decision_generic_agreement
         allowed = { tag = GXC }
         visible = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_pledge_agrarian has_country_flag = BEA_004_initialised }
-        cost = 5
+        cost = 0
         days_re_enable = 90
         fire_only_once = no
         ai_will_do = { factor = 0 }
@@ -244,7 +244,7 @@ BEA_gxc_commitments_category = {
         days_re_enable = 7
         cancel_if_not_visible = no
         cancel_trigger = { BEA_005b_debt_scope = no }
-        complete_effect = { set_country_flag = BEA_005b_repayment_running }
+        complete_effect = { set_country_flag = BEA_005b_repayment_running custom_effect_tooltip = BEA_005b1_repayment_preview_tt }
         remove_effect = { clr_country_flag = BEA_005b_repayment_running if = { limit = { BEA_005b_debt_scope = yes } BEA_005b_repay_one_effect = yes } }
         cancel_effect = { clr_country_flag = BEA_005b_repayment_running }
         ai_will_do = { factor = 0 }
@@ -254,7 +254,7 @@ BEA_gxc_commitments_category = {
         allowed = { tag = GXC }
         visible = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_independent_union_policy NOT = { has_country_flag = BEA_labour_workplace_enforced } }
         available = { num_of_civilian_factories_available_for_projects > 0 }
-        cost = 10
+        cost = 0
         days_remove = 45
         modifier = { civilian_factory_use = 1 }
         fire_only_once = no
@@ -287,6 +287,34 @@ BEA_gxc_commitments_category = {
         cancel_trigger = { OR = { BEA_005b_finance_scope = no BEA_005b_hk_access = no } }
         complete_effect = { if = { limit = { NOT = { has_country_flag = BEA_005b_hk_drawn } } set_country_flag = BEA_005b_hk_drawn add_to_variable = { BEA_public_debt_var = 2 } set_country_flag = { flag = BEA_005b_debt_grace days = 90 } BEA_005b_refresh_debt_effect = yes } custom_effect_tooltip = BEA_005b_hk_draw_tt }
         remove_effect = { if = { limit = { BEA_005b_hk_access = yes BEA_005b_finance_scope = yes NOT = { has_country_flag = BEA_005b_hk_done } } set_country_flag = BEA_005b_hk_done 592 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } country_event = { id = bea_gxc.84 days = 1 } } }
+        ai_will_do = { factor = 0 }
+    }
+    # Paid rural relief before agricultural stabilisation ends. Reuse the existing recovery timer.
+    BEA_005b1_rural_relief = {
+        icon = GFX_decision_generic_agriculture
+        allowed = { tag = GXC }
+        visible = {
+            BEA_gxc_provincial_programme_trigger = yes
+            NOT = { has_country_flag = BEA_005b1_rural_done }
+            OR = {
+                has_country_flag = BEA_005b1_rural_drawn
+                AND = { has_country_flag = BEA_005_in_office has_active_mission = GXC_agricultural_stabilisation_mission_timer }
+            }
+        }
+        available = {
+            594 = { is_owned_and_controlled_by = ROOT }
+            num_of_civilian_factories_available_for_projects > 0
+            OR = { has_country_flag = BEA_005b1_rural_drawn AND = { check_variable = { BEA_public_debt_var < 7 } check_variable = { BEA_arrears_var < 1 } } }
+        }
+        cost = 0
+        days_remove = 90
+        modifier = { civilian_factory_use = 1 }
+        fire_only_once = no
+        cancel_if_not_visible = no
+        cancel_trigger = { OR = { BEA_005b_finance_scope = no NOT = { 594 = { is_owned_and_controlled_by = ROOT } } } }
+        complete_effect = { BEA_005b1_start_rural_effect = yes custom_effect_tooltip = BEA_005b1_rural_preview_tt }
+        remove_effect = { BEA_005b1_finish_rural_effect = yes }
+        cancel_effect = { clr_country_flag = BEA_005b1_rural_running }
         ai_will_do = { factor = 0 }
     }
 }

@@ -93,6 +93,7 @@ BEA_005b_repay_one_effect = {
 }
 BEA_005b_tick_effect = {
     BEA_005b_init_effect = yes
+    if = { limit = { has_country_flag = BEA_005b_tax_rationalised NOT = { has_idea = BEA_005b_tax_admin } } add_ideas = BEA_005b_tax_admin }
     if = { limit = { BEA_005b_finance_scope = yes } BEA_005b_credit_recovery_effect = yes }
     if = {
         limit = { check_variable = { BEA_public_debt_var > 0 } NOT = { has_country_flag = BEA_005b_debt_grace } NOT = { has_country_flag = BEA_005b_repayment_running } NOT = { has_country_flag = BEA_005b_works_running } NOT = { has_country_flag = BEA_005b_debt_review_pending } }
@@ -110,5 +111,35 @@ BEA_005b_tick_effect = {
         limit = { BEA_gxc_provincial_programme_trigger = yes has_country_flag = BEA_005_in_office has_completed_focus = GXC_rein_in_expenditures NOT = { has_country_flag = BEA_005b_military_reviewed } }
         set_country_flag = BEA_005b_military_reviewed
         country_event = { id = bea_gxc.82 days = 21 }
+    }
+}
+
+# Rural distribution relief is a productive project, not a debt repayment.
+BEA_005b1_start_rural_effect = {
+    BEA_005b_init_effect = yes
+    if = {
+        limit = { NOT = { has_country_flag = BEA_005b1_rural_drawn } }
+        set_country_flag = BEA_005b1_rural_drawn
+        add_to_variable = { BEA_public_debt_var = 1 }
+        # No additional family guarantee. Public credit only; do not reset existing review clock.
+        BEA_005b_refresh_debt_effect = yes
+        if = { limit = { has_active_mission = GXC_agricultural_stabilisation_mission_timer } add_days_mission_timeout = { mission = GXC_agricultural_stabilisation_mission_timer days = -30 } }
+    }
+    set_country_flag = BEA_005b1_rural_running
+    log = "[GetLogRoot]: BEA 005b1 rural distribution works started"
+}
+BEA_005b1_finish_rural_effect = {
+    if = {
+        limit = { has_country_flag = BEA_005b1_rural_running NOT = { has_country_flag = BEA_005b1_rural_done } BEA_005b_finance_scope = yes 594 = { is_owned_and_controlled_by = ROOT } }
+        clr_country_flag = BEA_005b1_rural_running
+        set_country_flag = BEA_005b1_rural_done
+        if = { limit = { has_active_mission = GXC_agricultural_stabilisation_mission_timer } add_days_mission_timeout = { mission = GXC_agricultural_stabilisation_mission_timer days = -60 } }
+        594 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+        add_to_variable = { BEA_agrarian_trust_var = 5 }
+        if = { limit = { has_country_flag = BEA_associations_recognised } add_to_variable = { BEA_agrarian_organisation_var = 5 } clamp_variable = { var = BEA_agrarian_organisation_var min = 0 max = 100 } }
+        if = { limit = { has_country_flag = BEA_005_in_office } add_to_variable = { BEA_wong_confidence_var = 5 } }
+        BEA_gxc_005_clamp_effect = yes
+        custom_effect_tooltip = BEA_005b1_rural_done_tt
+        log = "[GetLogRoot]: BEA 005b1 rural distribution works completed"
     }
 }
